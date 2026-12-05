@@ -1,6 +1,6 @@
 // Football Play Designer service worker: cache-first, offline-capable.
 // Bump VERSION whenever index.html (or any asset) changes so clients get the update.
-const VERSION = 'v4-2026-12-04-text-branches-sheet';
+const VERSION = 'v5-2026-12-04-run-game-custom-fronts';
 const CACHE = 'play-designer-' + VERSION;
 const ASSETS = [
   './',

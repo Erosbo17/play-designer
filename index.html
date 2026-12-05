@@ -246,6 +246,17 @@ body.fs-dark #stage{background:#24272d}
 .ftb .ficon{display:flex}
 @media (max-width:899px){.ftb .frow{flex-wrap:wrap}.ftb .frow>textarea.fta{flex:1 1 150px;width:auto}}
 @media print{@page portrait{size:letter portrait;margin:.3in}.ppage.pt{page:portrait;height:10.3in}}
+/* phase 4 */
+.fe{font:inherit;font-size:11px;font-weight:700;color:#2563eb;background:none;border:0;padding:0 0 0 8px;cursor:pointer;text-transform:none;letter-spacing:0}
+.fe.on{color:#dc2626}
+.grid.fedit{display:block}
+.grid.fedit .frm{display:flex;gap:4px;align-items:center;margin:0 0 6px}
+.grid.fedit .frm>.btn:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid.fedit .frm .btn.icon{width:34px;min-width:34px;padding:0;justify-content:center}
+.grid.fedit .frm2{flex-wrap:wrap;gap:6px;margin-top:8px}
+#runBox .grid{margin-bottom:6px}
+#runBox .seg{margin-bottom:6px}
+#dmapIn{width:100%;margin-top:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -329,9 +340,10 @@ body.fs-dark #stage{background:#24272d}
       </div>
       <div class="pbody">
         <section class="tab" data-tab="formations">
-          <h3>Offense</h3><div class="grid" id="offList"></div>
-          <h3>Defense</h3><div class="grid" id="defList"></div>
-          <h3>DL fronts <span style="text-transform:none;letter-spacing:0;font-weight:600">(snap to the O-line)</span></h3><div class="grid" id="frontList"></div>
+          <h3>Offense <button class="fe" data-act="fedit" data-team="O">Edit buttons</button></h3><div class="grid" id="offList"></div>
+          <h3>Defense <button class="fe" data-act="fedit" data-team="D">Edit buttons</button></h3><div class="grid" id="defList"></div>
+          <h3>DL fronts <span style="text-transform:none;letter-spacing:0;font-weight:600">(snap to the O-line)</span> <button class="fe" data-act="fedit" data-team="F">Edit buttons</button></h3><div class="grid" id="frontList"></div>
+          <p class="muted"><b>Your own buttons:</b> set up players on the field (drag, rename, shape, color), then <b>Edit buttons</b> → ⤓ to save over a button or <b>+ Save field as new button</b>. Rename, reorder, delete, or reset to the defaults any time.</p>
           <p class="muted"><b>Shade the O-line:</b> tap a lineman or TE, then Inside / Head-up / Outside to fill that half of his circle (or draw the head-up line). <b>Techniques:</b> tap a defender and pick 0, Shade, 1, 2i … 9 — he snaps 1 yd off the ball and follows the line when you move it (dragging him frees him).</p>
           <h3>Adjust</h3>
           <div class="row"><button class="btn" data-act="flip">⇄ Flip L/R</button><button class="btn" data-act="clearTeam" data-team="O">Clear offense</button><button class="btn" data-act="clearTeam" data-team="D">Clear defense</button></div>
@@ -346,6 +358,15 @@ body.fs-dark #stage{background:#24272d}
           <div class="grid3" id="treeList"></div>
           <p class="muted" id="treeHint">Select a receiver, then tap a route. Routes break toward the correct side automatically.</p>
           <h3>Pass concepts (whole offense)</h3><div class="grid" id="conceptList"></div>
+          <div id="runBox">
+          <h3>Run game</h3>
+          <div class="seg" id="runDirSeg"><button data-act="runDir" data-dir="-1">◀ Run left</button><button data-act="runDir" data-dir="1">Run right ▶</button></div>
+          <div class="grid" id="runList"><button class="btn" data-act="runc" data-k="iz">Inside Zone</button><button class="btn" data-act="runc" data-k="oz">Outside Zone</button><button class="btn" data-act="runc" data-k="duo">Duo</button><button class="btn" data-act="runc" data-k="power">Power</button><button class="btn" data-act="runc" data-k="counter">Counter (GT)</button><button class="btn" data-act="runc" data-k="trap">Trap</button><button class="btn" data-act="runc" data-k="iso">Iso</button><button class="btn" data-act="runc" data-k="toss">Toss / Sweep</button><button class="btn" data-act="runc" data-k="dart">Dart</button></div>
+          <div class="field"><label>Hole / gap labels</label><div class="seg" data-seg="gaps"><button data-act="set" data-key="gaps" data-val="off">Off</button><button data-act="set" data-key="gaps" data-val="gaps">A-B-C-D</button><button data-act="set" data-key="gaps" data-val="holes">0-9 holes</button></div></div>
+          <div class="field"><label>Combo climb line</label><div class="seg" data-seg="climb"><button data-act="set" data-key="climb" data-val="dash">Dashed</button><button data-act="set" data-key="climb" data-val="solid">Solid</button></div></div>
+          <div class="field"><label>Bracket double teams</label><div class="seg" data-seg="dbr"><button data-act="set" data-key="dbr" data-val="on">On</button><button data-act="set" data-key="dbr" data-val="off">Off</button></div></div>
+          <p class="muted"><b>Blocks:</b> tap a lineman and drag his green handle (below him) onto a defender: the T sticks to that defender. Drop a second block on the same defender for a <b>double team</b>; tap a block → <b>Combo</b> to send one blocker up to a backer. Tap a block → <b>Type</b> for down, reach, zone, cut, kick, wrap, pull, trap, lead.</p>
+        </div>
           <h3>Line blocking</h3>
           <div class="grid"><button class="btn" data-act="blocks" data-kind="drive">Drive block</button><button class="btn" data-act="blocks" data-kind="pass">Pass pro</button><button class="btn" data-act="blocks" data-kind="zoneL">Zone left</button><button class="btn" data-act="blocks" data-kind="zoneR">Zone right</button></div>
           <h3>Line style for new routes</h3>
@@ -381,7 +402,10 @@ body.fs-dark #stage{background:#24272d}
           <h3>Players</h3>
           <div class="field"><label>Player size</label><div class="seg" data-seg="psize"><button data-act="set" data-key="psize" data-val="0.85">S</button><button data-act="set" data-key="psize" data-val="1">M</button><button data-act="set" data-key="psize" data-val="1.25">L</button></div></div>
           <div class="field"><label>Color-code players</label><label class="switch"><input type="checkbox" data-set="colorPlayers"><span></span></label></div>
-          <div class="field"><label>Defense symbols</label><div class="seg" data-seg="defSym"><button data-act="set" data-key="defSym" data-val="letter">Letters</button><button data-act="set" data-key="defSym" data-val="tri">△</button><button data-act="set" data-key="defSym" data-val="v">V</button></div></div>
+          <div class="field"><label>Defense symbols</label><div class="seg" data-seg="defSym"><button data-act="set" data-key="defSym" data-val="letter">Letters</button><button data-act="set" data-key="defSym" data-val="tri">△</button><button data-act="set" data-key="defSym" data-val="sq">□</button><button data-act="set" data-key="defSym" data-val="fill">▲</button><button data-act="set" data-key="defSym" data-val="v">V</button></div></div>
+          <div class="field"><label>Defense labels</label><div class="seg" data-seg="dlab"><button data-act="set" data-key="dlab" data-val="letters">S M W B</button><button data-act="set" data-key="dlab" data-val="names">SAM MIKE</button><button data-act="set" data-key="dlab" data-val="custom">Custom</button></div></div>
+          <div class="field" style="display:block"><label>Custom labels (letter=label, comma separated)</label><input type="text" id="dmapIn" placeholder="e.g. S=STAR, M=MIKE, W=WILL, B=BUCK, J=JACK" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label>Defender size</label><div class="seg" data-seg="dsize"><button data-act="set" data-key="dsize" data-val="0.85">S</button><button data-act="set" data-key="dsize" data-val="1">M</button><button data-act="set" data-key="dsize" data-val="1.2">L</button></div></div>
           <div class="field"><label>DL technique labels</label><label class="switch"><input type="checkbox" data-set="techLabels"><span></span></label></div>
           <div class="field"><label>Auto-shade O-line from DL techniques</label><label class="switch"><input type="checkbox" data-set="shadeTicks"><span></span></label></div>
           <div class="field"><label>Snap to ½ yard</label><label class="switch"><input type="checkbox" data-set="snap"><span></span></label></div>
@@ -423,7 +447,7 @@ const PAL=['#f8fafc','#facc15','#ef4444','#3b82f6','#f97316','#a855f7','#06b6d4'
 const POSCOL={QB:'#facc15',X:'#ef4444',Z:'#3b82f6',Y:'#f97316',TE:'#f97316',H:'#a855f7',RB:'#06b6d4',F:'#14b8a6',FB:'#14b8a6'};
 const STYLES=[['route','Route'],['option','Option'],['motion','Motion'],['block','Block']];
 const LS={book:'pd_playbook_v1',cur:'pd_current_v1',set:'pd_settings_v1',seeded:'pd_seeded_v1'};
-const DEF_SET={down:20,back:10,full:false,ballOn:35,numbers:false,hash:'hs',fieldStyle:'playbook',marks:true,colorPlayers:false,defSym:'letter',techLabels:true,shadeTicks:true,psize:1,snap:true,theme:'auto',ltg:0,v:2};
+const DEF_SET={dsize:1,dlab:'letters',dmap:'',gaps:'off',climb:'dash',dbr:'on',down:20,back:10,full:false,ballOn:35,numbers:false,hash:'hs',fieldStyle:'playbook',marks:true,colorPlayers:false,defSym:'letter',techLabels:true,shadeTicks:true,psize:1,snap:true,theme:'auto',ltg:0,v:2};
 const INK='#111111';
 const isPB=st=>st.fieldStyle==='playbook', isLight=st=>st.fieldStyle!=='green'&&st.fieldStyle!=='dark';
 
@@ -446,6 +470,8 @@ const DEF={
   '4-3':{p:[['E',-5.6,-1],['T',-1.6,-1],['N',1.6,-1],['E',5.6,-1],['W',-4.5,-5],['M',0,-5.5],['S',4.5,-5],['C',-17,-6],['C',17,-6],['FS',-6,-12],['SS',6,-11]]},
   '3-4':{p:[['E',-3.3,-1],['N',0,-1],['E',3.3,-1],['B',-7,-2],['M',-2.5,-5],['W',2.5,-5],['S',7,-2],['C',-17,-6],['C',17,-6],['FS',-6,-12],['SS',6,-12]]},
   'Nickel':{p:[['E',-5.6,-1],['T',-1.6,-1],['N',1.6,-1],['E',5.6,-1],['M',-2.5,-5.5],['W',2.5,-5.5],['$',10,-5],['C',-17,-6],['C',17,-6],['FS',-7,-12],['SS',7,-12]]},
+  '4-2-5':{p:[['E',-5,-1],['N',-1.4,-1],['T',2.8,-1],['E',5,-1],['W',-2.2,-5],['M',2.2,-5],['$',10,-5],['C',-17,-6],['C',17,-6],['FS',-7,-12],['SS',7,-12]]},
+  '3-3-5':{p:[['E',-4.6,-1],['N',0,-1],['E',4.6,-1],['W',-4.6,-4.5],['M',0,-4.5],['S',4.6,-4.5],['$',10,-5],['BN',-10,-5],['C',-17,-7],['C',17,-7],['FS',0,-12]]},
   'Cover 2':{p:[['E',-5.6,-1],['T',-1.6,-1],['N',1.6,-1],['E',5.6,-1],['W',-5,-5],['M',0,-5.5],['S',5,-5],['C',-16,-4],['C',16,-4],['FS',-11,-13],['SS',11,-13]],
     z:[[-20,-6,5.5,3.2,UZ,'Flat'],[-9.5,-8.5,4.5,3,UZ,'Curl'],[0,-9.5,4.2,3,UZ,'Hook'],[9.5,-8.5,4.5,3,UZ,'Curl'],[20,-6,5.5,3.2,UZ,'Flat'],[-13.3,-19,12.5,5,DZ,'Deep ½'],[13.3,-19,12.5,5,DZ,'Deep ½']]},
   'Cover 3':{p:[['E',-5.6,-1],['T',-1.6,-1],['N',1.6,-1],['E',5.6,-1],['W',-5,-5],['M',0,-5.5],['S',4,-5],['SS',9,-6],['C',-17,-7],['C',17,-7],['FS',0,-13]],
@@ -483,7 +509,7 @@ const S={settings:(()=>{const o=lsGet(LS.set,{});const st=Object.assign({},DEF_S
   ui:{tool:'select',sel:null,draft:null,style:'route',curved:true,tab:'formations',bookCat:'All',bookQ:'',zprev:null},
   view:{z:1,px:0,py:0},vb:{x:0,y:0,w:1,h:1},hist:[],hi:-1,dirty:false};
 function blankPlay(){return{id:uid(),name:'',category:'Pass',notes:'',formation:'',concept:'',protection:'',defense:'',assign:{},ball:MID,players:[],routes:[],texts:[],zones:[],updated:Date.now()}}
-function normPlay(p){p=Object.assign(blankPlay(),p||{});['players','routes','texts','zones'].forEach(k=>{if(!Array.isArray(p[k]))p[k]=[]});if(!CATS.includes(p.category))p.category='Pass';if(!p.assign||typeof p.assign!=='object'||Array.isArray(p.assign))p.assign={};p.players.forEach(q=>{if(q&&q.tech&&!(typeof q.tech==='object'&&TECHS.includes(q.tech.t)))delete q.tech;else if(q&&q.tech)q.tech.s=q.tech.s>0?1:-1;if(q&&q.mark!=null){if(typeof q.mark!=='object')delete q.mark;else q.mark={L:!!q.mark.L,R:!!q.mark.R,H:!!q.mark.H}}});p.routes.forEach(r=>{if(r.br!=null){if(!Array.isArray(r.br))delete r.br;else{r.br=r.br.filter(b=>b&&Array.isArray(b.pts)&&b.pts.length);if(!r.br.length)delete r.br}}});p.texts=p.texts.filter(t=>t&&typeof t==='object');['formation','concept','protection','defense','notes','name','personnel','situation'].forEach(k=>{if(typeof p[k]!=='string')p[k]=p[k]==null?'':String(p[k])});return p}
+function normPlay(p){p=Object.assign(blankPlay(),p||{});['players','routes','texts','zones'].forEach(k=>{if(!Array.isArray(p[k]))p[k]=[]});if(!CATS.includes(p.category))p.category='Pass';if(!p.assign||typeof p.assign!=='object'||Array.isArray(p.assign))p.assign={};p.players.forEach(q=>{if(q&&q.tech&&!(typeof q.tech==='object'&&TECHS.includes(q.tech.t)))delete q.tech;else if(q&&q.tech)q.tech.s=q.tech.s>0?1:-1;if(q&&q.mark!=null){if(typeof q.mark!=='object')delete q.mark;else q.mark={L:!!q.mark.L,R:!!q.mark.R,H:!!q.mark.H}}});p.routes.forEach(r=>{if(r.br!=null){if(!Array.isArray(r.br))delete r.br;else{r.br=r.br.filter(b=>b&&Array.isArray(b.pts)&&b.pts.length);if(!r.br.length)delete r.br}}});p.routes.forEach(r=>{if(r.tgt&&!(typeof r.tgt==='object'&&typeof r.tgt.id==='string'))delete r.tgt;if(r.tgt)r.tgt.sh=clamp(Math.round(+r.tgt.sh||0),-1,1);if(r.btype!=null&&typeof r.btype!=='string')delete r.btype;if(Array.isArray(r.br))r.br.forEach(b=>{if(b.tgt&&!(typeof b.tgt==='object'&&typeof b.tgt.id==='string'))delete b.tgt})});if(p.rdir!==1&&p.rdir!==-1)delete p.rdir;p.texts=p.texts.filter(t=>t&&typeof t==='object');['formation','concept','protection','defense','notes','name','personnel','situation'].forEach(k=>{if(typeof p[k]!=='string')p[k]=p[k]==null?'':String(p[k])});return p}
 
 /* ---------- model operations (pure on a play) ---------- */
 function mkRoute(pid,pts,style,curved){return{id:uid(),pid,ox:0,oy:0,pts,style:style||'route',curved:!!curved,color:null}}
@@ -555,7 +581,7 @@ function flipPlay(play){
   const bx=play.ball;
   play.players.forEach(p=>{p.x=f(2*bx-p.x);if(p.tech)p.tech.s=-p.tech.s;if(p.mark)p.mark={L:!!p.mark.R,R:!!p.mark.L,H:!!p.mark.H}});
   play.routes.forEach(r=>{if(r.pid)r.ox=-(r.ox||0);else r.ox=f(2*bx-r.ox);r.pts=r.pts.map(q=>[-q[0],q[1],...q.slice(2)])});
-  play.texts.forEach(t=>t.x=f(2*bx-t.x));play.zones.forEach(z=>z.x=f(2*bx-z.x));flipExtra(play);
+  play.texts.forEach(t=>t.x=f(2*bx-t.x));play.zones.forEach(z=>z.x=f(2*bx-z.x));flipExtra(play);flipRun(play);
 }
 function shiftBall(play,nx){
   const d=nx-play.ball;play.ball=nx;
@@ -618,26 +644,29 @@ function strongSide(play){
 const FRONTS={
   '4-3 Over':{dl:[['E','5',-1],['N','1',-1],['T','3',1],['E','5',1]],lb:4},
   '4-3 Under':{dl:[['E','5',-1],['T','3',-1],['N','sh',1],['E','5',1]],lb:4},
-  'Bear / 46':{dl:[['E','5',-1],['T','3',-1],['N','0',1],['T','3',1],['E','5',1]],lb:4},
+  'Bear / 46':{dl:[['E','5',-1],['T','3',-1],['N','0',1],['T','3',1],['E','5',1]],lb:'bear'},
   '3-4 Okie':{dl:[['E','5',-1],['N','0',1],['E','5',1]],lb:3},
   'Tite (4i-0-4i)':{dl:[['E','4i',-1],['N','0',1],['E','4i',1]],lb:3},
   'Wide 9':{dl:[['E','9',-1],['T','3',-1],['N','1',1],['E','9',1]],lb:4},
+  '3-3-5 Stack':{dl:[['E','5',-1],['N','0',1],['E','5',1]],lb:335},
 };
 const DL_SET=new Set(['E','T','N','DE','DT','NT']);
 function placeFront(play,name){
   const F=FRONTS[name];if(!F)return;const s=strongSide(play),bx=play.ball;
-  const gone=new Set(play.players.filter(p=>p.team==='D'&&(p.tech||DL_SET.has(p.label))).map(p=>p.id));
-  play.players=play.players.filter(p=>!gone.has(p.id));play.routes=play.routes.filter(r=>!gone.has(r.pid));
+  const gone=new Set(play.players.filter(p=>p.team==='D').map(p=>p.id));
+  play.players=play.players.filter(p=>!gone.has(p.id));play.routes=play.routes.filter(r=>!gone.has(r.pid));play.zones=play.zones.filter(z=>!z.preset);
   F.dl.forEach(([l,t,side])=>addDL(play,t,side*s,l));
-  if(!play.players.some(p=>p.team==='D'&&!p.tech)){
-    const back=F.lb===4?[['W',-4.5*s,-5],['M',0,-5.5],['S',4.5*s,-5]]:[['B',-7*s,-2.5],['M',-2.5*s,-5],['W',2.5*s,-5],['S',7*s,-2.5]];
-    [...back,['C',-17,-6],['C',17,-6],['FS',-6*s,-12],['SS',6*s,-11]].forEach(([label,x,y])=>play.players.push({id:uid(),team:'D',label,color:'#111827',shape:'tri',x:f(clampX(bx+x)),y}));
-  }
+  const DB=[['C',-17,-6],['C',17,-6],['FS',-6,-12],['SS',6,-11]];
+  const w9=F.dl.some(x=>x[1]==='9'&&x[2]>0);
+  const back={4:[['W',-3.8,-4.5],['M',1.5,-5],w9?['S',4.5,-5]:['S',7.6,-2.2],...DB],3:[['B',-7,-2.5],['M',-2.5,-5],['W',2.5,-5],['S',7,-2.5],...DB],
+    bear:[['W',-3.5,-5],['M',1.5,-5],['C',-17,-6],['C',17,-6],['FS',0,-12],['SS',7.5,-5.5]],
+    335:[['W',-5,-4.5],['M',0,-4.5],['S',5,-4.5],['$',9.5,-5],['BN',-9.5,-5],['C',-17,-7],['C',17,-7],['FS',0,-12]]}[F.lb]||[];
+  back.forEach(([label,x,y])=>play.players.push({id:uid(),team:'D',label,color:'#111827',shape:'tri',x:f(clampX(bx+x*s)),y}));
   play.defense=name;
 }
 
 /* ---------- geometry ---------- */
-function routeAbs(play,r){
+function routeAbs0(play,r){
   let ax,ay;
   if(r.pid){const p=play.players.find(q=>q.id===r.pid);if(!p)return null;ax=p.x+(r.ox||0);ay=p.y+(r.oy||0)}else{ax=r.ox;ay=r.oy}
   return[[ax,ay],...r.pts.map(q=>q.length>2?[ax+q[0],ay+q[1],q[2]]:[ax+q[0],ay+q[1]])];
@@ -765,6 +794,8 @@ function routeSVG(play,r,o){
   let draw=style==='motion'?zig(line):line,endMain='',endHalo='';
   const endK=r.end||(style==='block'?'t':'arrow');
   if(endK==='none'){}
+  else if(endK==='cut'){draw=cutZig(draw,k)}
+  else if(endK==='mesh'){const dr=0.55*k;endMain=`<circle cx="${f(end[0])}" cy="${f(end[1])}" r="${f(dr)}" fill="none" stroke="COL" stroke-width="${f(sw*0.9)}"/>`}
   else if(endK==='dot'){const dr=0.45*k;endMain=`<circle cx="${f(end[0])}" cy="${f(end[1])}" r="${f(dr)}" fill="COL"/>`;endHalo=`<circle cx="${f(end[0])}" cy="${f(end[1])}" r="${f(dr+0.12)}" fill="#000" fill-opacity=".35"/>`}
   else if(endK==='t'){const h=0.85*k,seg=`x1="${f(end[0]+nx*h)}" y1="${f(end[1]+ny*h)}" x2="${f(end[0]-nx*h)}" y2="${f(end[1]-ny*h)}" stroke-linecap="round"`;
     endMain=`<line ${seg} stroke="${'COL'}" stroke-width="${f(sw*1.2)}"/>`;endHalo=`<line ${seg} stroke="#000" stroke-opacity=".35" stroke-width="${f(sw*1.2+0.24)}"/>`}
@@ -780,19 +811,20 @@ function routeSVG(play,r,o){
   return`<g>${s}</g>`;
 }
 function playerPB(p,o){
-  const st=o.st,R=0.9*(+st.psize||1),x=f(p.x),y=f(p.y),colored=st.colorPlayers||p.hl;
+  const st=o.st,R=pR(p,st),x=f(p.x),y=f(p.y),colored=st.colorPlayers||p.hl;
   const fill=colored?(p.color||'#ffffff'):'#ffffff',tc=lum(fill)>0.55?INK:'#ffffff';
   const sk=`stroke="${INK}" stroke-width="${f(R*0.11)}"`;
-  let lab0=p.label||'';const isOL=p.team==='O'&&OL.has(lab0);
+  let lab0=dLab(p,st);const isOL=p.team==='O'&&OL.has(lab0);
   let sh=p.shape||(p.team==='D'?'tri':'circle');
   if(p.team==='O'&&sh==='circle'&&lab0==='C')sh='square';
-  if(p.team==='D'&&sh==='tri')sh=st.defSym==='tri'?'otri':st.defSym==='v'?'v':'letter';
+  if(p.team==='D'&&sh==='tri')sh=st.defSym==='tri'?'otri':st.defSym==='v'?'v':st.defSym==='sq'?'square':st.defSym==='fill'?'ftri':'letter';
   if(isOL&&!colored)lab0='';
   const L=lab0.length,fs=R*(L<=1?1.1:L===2?0.86:L===3?0.64:Math.max(0.46,0.64-(L-4)*0.025)),pw=L>3?Math.max(2*R,L*fs*0.62+0.9*R):0;
   const lab=(yy,fill2,size,w)=>lab0?`<text x="${x}" y="${f(yy)}" dy=".36em" text-anchor="middle" font-size="${f(size)}" font-weight="${w||800}" fill="${fill2}" font-family="${FONT}">${esc(lab0)}</text>`:'';
   let s='';
   if(sh==='circle')s+=(pw?`<rect x="${f(p.x-pw/2)}" y="${f(p.y-R)}" width="${f(pw)}" height="${f(2*R)}" rx="${f(R)}" fill="${fill}" ${sk}/>`:`<circle cx="${x}" cy="${y}" r="${f(R)}" fill="${fill}" ${sk}/>`)+lab(p.y,tc,fs);
   else if(sh==='square')s+=`<rect x="${f(p.x-R*0.95)}" y="${f(p.y-R*0.95)}" width="${f(1.9*R)}" height="${f(1.9*R)}" fill="${fill}" ${sk}/>`+lab(p.y,tc,fs);
+  else if(sh==='ftri'){const d=p.team==='D'?1:-1;s+=`<polygon points="${x},${f(p.y+d*R*1.1)} ${f(p.x-R*1.15)},${f(p.y-d*R*0.85)} ${f(p.x+R*1.15)},${f(p.y-d*R*0.85)}" fill="${colored?fill:INK}" ${sk} stroke-linejoin="round"/>`+lab(p.y-d*R*0.22,colored?tc:'#ffffff',fs*0.78)}
   else if(sh==='tri'||sh==='otri'){const d=p.team==='D'?1:-1;s+=`<polygon points="${x},${f(p.y+d*R*1.1)} ${f(p.x-R*1.15)},${f(p.y-d*R*0.85)} ${f(p.x+R*1.15)},${f(p.y-d*R*0.85)}" fill="${colored?fill:'#ffffff'}" ${sk} stroke-linejoin="round"/>`+lab(p.y-d*R*0.22,tc,fs*0.78)}
   else if(sh==='v'){const d=p.team==='D'?1:-1,a=R*0.85;s+=`<path d="M${f(p.x-a)} ${f(p.y-d*a)}L${x} ${f(p.y+d*a*0.9)}L${f(p.x+a)} ${f(p.y-d*a)}" fill="none" stroke="${colored?p.color:INK}" stroke-width="${f(R*0.16)}" stroke-linejoin="miter" stroke-linecap="square"/>`+lab(p.y-d*R*1.75,INK,fs*0.78)}
   else if(sh==='x'){const a=R*0.72;s+=`<path d="M${f(p.x-a)} ${f(p.y-a)}L${f(p.x+a)} ${f(p.y+a)}M${f(p.x+a)} ${f(p.y-a)}L${f(p.x-a)} ${f(p.y+a)}" stroke="${colored?p.color:INK}" stroke-width="${f(R*0.2)}" stroke-linecap="round"/>`+lab(p.y-R*1.6,INK,fs*0.85)}
@@ -803,12 +835,12 @@ function playerPB(p,o){
 }
 function playerSVG(p,o){
   if(isPB(o.st))return playerPB(p,o);
-  const st=o.st,R=0.9*(+st.psize||1),W=st.fieldStyle==='white';
+  const st=o.st,R=pR(p,st),W=st.fieldStyle==='white';
   const col=p.color||'#f8fafc',tc=lum(col)>0.6?'#0f172a':'#ffffff';
   const ol=W||lum(col)>0.3?'#0f172a':'#e2e8f0';
-  const lab0=p.label||'',L=lab0.length,fs=R*(L<=1?1.15:L===2?0.9:L===3?0.68:Math.max(0.48,0.66-(L-4)*0.025)),pw=L>3?Math.max(2*R,L*fs*0.62+0.9*R):0,x=f(p.x),y=f(p.y);
+  const lab0=dLab(p,st),L=lab0.length,fs=R*(L<=1?1.15:L===2?0.9:L===3?0.68:Math.max(0.48,0.66-(L-4)*0.025)),pw=L>3?Math.max(2*R,L*fs*0.62+0.9*R):0,x=f(p.x),y=f(p.y);
   const lab=(yy,fill,size,halo)=>`<text x="${x}" y="${f(yy)}" dy=".36em" text-anchor="middle" font-size="${f(size)}" font-weight="800" fill="${fill}" font-family="${FONT}"${halo?` stroke="${halo}" stroke-width="${f(size*0.2)}" paint-order="stroke" stroke-linejoin="round"`:''}>${esc(lab0)}</text>`;
-  let sh=p.shape||(p.team==='D'?'tri':'circle');if(sh==='otri'||sh==='v')sh='tri';let s='';
+  let sh=p.shape||(p.team==='D'?'tri':'circle');if(sh==='otri'||sh==='v'||sh==='ftri')sh='tri';let s='';
   const sk=`stroke="${ol}" stroke-width="${f(R*0.13)}"`;
   if(sh==='circle')s+=(pw?`<rect x="${f(p.x-pw/2)}" y="${f(p.y-R)}" width="${f(pw)}" height="${f(2*R)}" rx="${f(R)}" fill="${col}" ${sk}/>`:`<circle cx="${x}" cy="${y}" r="${f(R)}" fill="${col}" ${sk}/>`)+lab(p.y,tc,fs);
   else if(sh==='square')s+=`<rect x="${f(p.x-R)}" y="${f(p.y-R)}" width="${f(2*R)}" height="${f(2*R)}" rx="${f(R*0.2)}" fill="${col}" ${sk}/>`+lab(p.y,tc,fs);
@@ -849,7 +881,7 @@ function playSVG(play,o){
   anchorDL(play);
   let s=fieldSVG(o.R,o.st,o.thumb);
   play.zones.forEach(z=>s+=zoneSVG(z,{...o,sel:sel.k==='zn'&&sel.id===z.id}));
-  s+=routesSVG(play,o,sel);
+  s+=gapSVG(play,o)+routesSVG(play,o,sel)+dblSVG(play,o);
   if(!(isPB(o.st)&&play.players.some(p=>p.team==='O'&&p.label==='C'&&Math.abs(p.x-play.ball)<1.2)))s+=`<ellipse cx="${f(play.ball)}" cy="0" rx=".5" ry=".32" fill="${isPB(o.st)?'#6b4a2b':'#92400e'}" stroke="#fff" stroke-width=".07"/>`;
   play.texts.forEach(t=>s+=textSVG(t,{...o,play,sel:sel.k==='tx'&&sel.id===t.id}));
   play.players.forEach(p=>s+=playerSVG(p,{...o,sel:sel.k==='pl'&&sel.id===p.id}));
@@ -894,7 +926,7 @@ function techMarks(play,o){
     s+=`<text x="${f(p.x+R*1.05)}" y="${f(p.y-R*1.05)}" dy=".35em" text-anchor="start" font-size="${f(fs)}" font-weight="700" fill="${light?'#4b5563':'#e2e8f0'}" font-style="italic" font-family="${FONT}" pointer-events="none">${esc(n)}</text>`});
   return s;
 }
-function playRegion(st,play){let y0=-st.down;if(play){const d=deepestY(play);if(d<y0+2.5)y0=Math.max(-110,Math.floor((d-2.5)/5)*5)}return{x0:-1,x1:YW+1,y0,y1:st.back}}
+function playRegion0(st,play){let y0=-st.down;if(play){const d=deepestY(play);if(d<y0+2.5)y0=Math.max(-110,Math.floor((d-2.5)/5)*5)}return{x0:-1,x1:YW+1,y0,y1:st.back}}
 function standaloneSVG(play,R,st,extra,attrs){return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(R.x0)} ${f(R.y0)} ${f(R.x1-R.x0)} ${f(R.y1-R.y0)}" ${attrs||''}>${playSVG(play,Object.assign({R,st},extra||{}))}</svg>`}
 
 /* ---------- view ---------- */
@@ -902,7 +934,7 @@ const svg=$('#svg'),content=$('#content'),stage=$('#stage'),ctxEl=$('#ctx');
 function baseRegion(){const st=S.settings;if(st.full)return{x0:-2,x1:YW+2,y0:st.ballOn-111,y1:st.ballOn+11};return{x0:-1.5,x1:YW+1.5,y0:Math.min(-st.down,S.deepY==null?1e9:S.deepY),y1:st.back}}
 function baseView(){
   const Wp=stage.clientWidth||800,Hp=stage.clientHeight||500;let R=baseRegion();
-  if(!S.settings.full&&Wp<700&&Wp/Hp<1.05){const bx=S.play.ball;let x0=bx-20,x1=bx+20;if(x0<-1.5){x1-=x0+1.5;x0=-1.5}if(x1>YW+1.5){x0-=x1-YW-1.5;x1=YW+1.5}R={...R,x0,x1}}
+  if(!S.settings.full&&Wp<700&&Wp/Hp<1.05){const bx=S.play.ball;let x0=bx-20,x1=bx+20;if(x0<-1.5){x1-=x0+1.5;x0=-1.5}if(x1>YW+1.5){x0-=x1-YW-1.5;x1=YW+1.5}const xr=playXRange(S.play);if(xr){x0=Math.max(-1.5,Math.min(x0,xr[0]-1));x1=Math.min(YW+1.5,Math.max(x1,xr[1]+1))}R={...R,x0,x1}}
   const rw=R.x1-R.x0,rh=R.y1-R.y0,sc=Math.min(Wp/rw,Hp/rh);
   return{cx:(R.x0+R.x1)/2,cy:(R.y0+R.y1)/2,w:Wp/sc,h:Hp/sc,Wp,Hp};
 }
@@ -983,7 +1015,7 @@ function zoomAt(cx,cy,z){const r=svg.getBoundingClientRect(),vb=S.vb;keepPoint(c
 
 /* ---------- history & persistence ---------- */
 function resetHistory(){S.hist=[JSON.stringify(S.play)];S.hi=0;updUndo()}
-function commit(){pruneTexts(S.play);S.hist=S.hist.slice(0,S.hi+1);S.hist.push(JSON.stringify(S.play));if(S.hist.length>200)S.hist.shift();S.hi=S.hist.length-1;S.dirty=true;persist();updUndo()}
+function commit(){pruneTexts(S.play);syncTgt(S.play);S.hist=S.hist.slice(0,S.hi+1);S.hist.push(JSON.stringify(S.play));if(S.hist.length>200)S.hist.shift();S.hi=S.hist.length-1;S.dirty=true;persist();updUndo()}
 function persist(){lsSet(LS.cur,{play:S.play,dirty:S.dirty})}
 function updUndo(){$('#bUndo').disabled=S.hi<=0&&!(S.ui.draft&&S.ui.draft.pts.length);$('#bRedo').disabled=S.hi>=S.hist.length-1;$('#bSave').classList.toggle('dirty',S.dirty)}
 function undo(){if(S.ui.draft){if(S.ui.draft.pts.length){S.ui.draft.pts.pop();renderCtx();render();updUndo();return}S.ui.draft=null}if(S.hi<=0){renderCtx();render();return}S.hi--;restore()}
@@ -1045,7 +1077,7 @@ function toggleVertex(r,i){
 function finishDraft(silent){
   const d=S.ui.draft;S.ui.draft=null;
   if(d&&d.br)return finishBranch(d,silent);
-  if(d&&d.pts.length){const r={id:uid(),pid:d.pid,ox:d.ox,oy:d.oy,pts:d.pts,style:d.style,curved:d.curved,color:d.color||null};S.play.routes.push(r);commit();if(!silent)S.ui.sel={k:'route',id:r.id}}
+  if(d&&d.pts.length){const r={id:uid(),pid:d.pid,ox:d.ox,oy:d.oy,pts:d.pts,style:d.style,curved:d.curved,color:d.color||null};S.play.routes.push(r);if(runSnap(S.play,r))toast('Block on '+dLab(findP(r.tgt.id))+(blocksOn(S.play,r.tgt.id).length>1?' — double team':''));commit();if(!silent)S.ui.sel={k:'route',id:r.id}}
   updUndo();if(!silent){renderCtx();render()}
 }
 function deleteSel(){
@@ -1090,7 +1122,7 @@ function selectDown(w,h){
   else if(h.k==='route')setSel({k:'route',id:h.id});
   else if(h.k==='br'){S.ui.bmode=null;setSel({k:'route',id:h.id,b:h.b})}
   else if(h.k==='bvtx')Object.assign(drag,{type:'bvtx',id:h.id,b:h.b,i:h.i});
-  else if(h.k==='rh'){const p=findP(h.id);if(!p)return;S.ui.pz=null;S.ui.sel={k:'pl',id:p.id};startDraft(p.id);Object.assign(drag,{type:'rhDraw',id:p.id});render()}
+  else if(h.k==='rh'){const p=findP(h.id);if(!p)return;S.ui.pz=null;S.ui.sel={k:'pl',id:p.id};startDraft(p.id);runDraftStyle(p);Object.assign(drag,{type:'rhDraw',id:p.id,back:h.h==='back'});render()}
   else if(h.k==='vtx')Object.assign(drag,{type:'vtx',id:h.id,i:h.i});
   else if(h.k==='zh')Object.assign(drag,{type:'zh',id:h.id,h:h.h});
   else{Object.assign(drag,{type:'pan',pan0:{...S.view},vb0:{...S.vb}});drag.lp=setTimeout(()=>{if(drag&&drag.type==='pan'&&!drag.moved&&S.ui.tool==='select'){const w0=drag.w0;drag=null;createText(w0)}},650)}
@@ -1101,7 +1133,7 @@ function routeDown(w,h){
     if(h.k==='pl'&&h.id!==ui.draft.pid&&!ui.draft.pts.length){if(ui.draft.pts.length)finishDraft(true);S.ui.sel={k:'pl',id:h.id};startDraft(h.id);drag.type='draftStart';render();renderTree();return}
     drag.type='draftPt';return;
   }
-  if(h.k==='pl'){S.ui.sel={k:'pl',id:h.id};startDraft(h.id);drag.type='draftStart';render();renderTree();return}
+  if(h.k==='pl'){S.ui.sel={k:'pl',id:h.id};startDraft(h.id);runDraftStyle(findP(h.id));drag.type='draftStart';render();renderTree();return}
   if(h.k==='vtx'){Object.assign(drag,{type:'vtx',id:h.id,i:h.i});return}
   if(ui.sel&&ui.sel.k==='pl'&&findP(ui.sel.id)){startDraft(ui.sel.id);drag.type='draftPt';return}
   if(h.k==='route'){setSel({k:'route',id:h.id});return}
@@ -1122,9 +1154,9 @@ function dragMove(e){
   switch(drag.type){
     case'pl':{const p=findP(drag.id);if(p){if(p.tech&&!p.tech.free)p.tech.free=true;p.x=f(clampX(sn(drag.orig[0]+dx)));p.y=f(clamp(sn(drag.orig[1]+dy),-115,115))}break}
     case'tx':{const t=pl.texts.find(q=>q.id===drag.id);if(t){const nx=f(sn(drag.orig[0]+dx)),ny=f(sn(drag.orig[1]+dy));if(t.att){const r=pl.routes.find(q=>q.id===t.att.r),E=r&&routeEndAbs(pl,r,t.att.b);if(E){t.ax=f(nx-E[0]);t.ay=f(ny-E[1])}}t.x=nx;t.y=ny}break}
-    case'bvtx':{const r=pl.routes.find(q=>q.id===drag.id),bo=r&&branchObj(pl,r,drag.b);if(bo){const b=r.br[drag.b];b.pts[drag.i]=[f(sn(w[0])-bo.ox),f(sn(w[1])-bo.oy),...b.pts[drag.i].slice(2)]}break}
+    case'bvtx':{const r=pl.routes.find(q=>q.id===drag.id),bo=r&&branchObj(pl,r,drag.b);if(bo){const b=r.br[drag.b];if(b.tgt&&drag.i===b.pts.length-1)delete b.tgt;b.pts[drag.i]=[f(sn(w[0])-bo.ox),f(sn(w[1])-bo.oy),...b.pts[drag.i].slice(2)]}break}
     case'zn':{const z=pl.zones.find(q=>q.id===drag.id);if(z){z.x=f(sn(drag.orig[0]+dx));z.y=f(sn(drag.orig[1]+dy));z.preset=false}break}
-    case'vtx':{const r=pl.routes.find(q=>q.id===drag.id);const a=r&&routeAbs(pl,r);if(a)r.pts[drag.i]=[f(sn(w[0])-a[0][0]),f(sn(w[1])-a[0][1]),...r.pts[drag.i].slice(2)];break}
+    case'vtx':{const r=pl.routes.find(q=>q.id===drag.id);if(r&&r.tgt&&drag.i===r.pts.length-1){const t=r.tgt.id;delete r.tgt;doubleFix(pl,t)}const a=r&&routeAbs(pl,r);if(a)r.pts[drag.i]=[f(sn(w[0])-a[0][0]),f(sn(w[1])-a[0][1]),...r.pts[drag.i].slice(2)];break}
     case'zh':{const z=pl.zones.find(q=>q.id===drag.id);if(z){if(drag.h==='rx')z.rx=f(Math.max(0.8,Math.abs(w[0]-z.x)));else z.ry=f(Math.max(0.8,Math.abs(w[1]-z.y)));z.preset=false}break}
     case'pan':{const r=svg.getBoundingClientRect();S.view.px=drag.pan0.px-(e.clientX-drag.sx)/r.width*drag.vb0.w;S.view.py=drag.pan0.py-(e.clientY-drag.sy)/r.height*drag.vb0.h;break}
     case'bDraw':case'rhDraw':case'draftStart':case'draftPt':if(S.ui.draft){trackPause(w);if(!drag.path)drag.path=(drag.type==='rhDraw'||drag.type==='bDraw')?[w]:[drag.w0];const l=drag.path[drag.path.length-1];if(Math.hypot(w[0]-l[0],w[1]-l[1])>0.12)drag.path.push(w);S.ui.draft.live=drag.path;S.ui.draft.cursor=null}break;
@@ -1139,13 +1171,13 @@ function endPtr(e,cancel){
   if(cancel){S.ui.zprev=null;if(S.ui.draft){S.ui.draft.cursor=null;S.ui.draft.live=null}render();return}
   const w=toW(e),pl=S.play;
   switch(d.type){
-    case'vtx':if(d.moved){commit();renderCtx();render()}else toggleVertex(pl.routes.find(q=>q.id===d.id),d.i);break;
-    case'rhDraw':if(d.moved&&d.path&&d.path.length){addFreehand(d.path.filter(q=>Math.hypot(q[0]-d.w0[0],q[1]-d.w0[1])>0.9).concat([w]));finishDraft()}else{S.ui.draft=null;markTool('route');S.ui.sel={k:'pl',id:d.id};startDraft(d.id);toast('Tap points to draw the route, or drag from the player · double-tap to finish');render()}renderTree();break;
+    case'vtx':if(d.moved){runSnapEnd(pl,pl.routes.find(q=>q.id===d.id),d.i);commit();renderCtx();render()}else toggleVertex(pl.routes.find(q=>q.id===d.id),d.i);break;
+    case'rhDraw':if(d.moved&&d.path&&d.path.length){addFreehand(rhPath(d).concat([w]));finishDraft()}else{S.ui.draft=null;markTool('route');S.ui.sel={k:'pl',id:d.id};startDraft(d.id);toast('Tap points to draw the route, or drag from the player · double-tap to finish');render()}renderTree();break;
     case'tx':if(!d.moved){S.ui.ftxFocus=d.id;render();break}
     case'pl':if(!d.moved){const now=Date.now(),lp=S.ui.lastPl;S.ui.lastPl={id:d.id,t:now};if(lp&&lp.id===d.id&&now-lp.t<420){S.ui.frow=null;S.ui.lastPl=null;render();focusLabel();break}}
     case'tx':case'zn':case'zh':if(d.moved){commit();renderCtx();renderTree()}render();break;
     case'pan':if(!d.moved){const now=Date.now(),le=S.ui.lastEmpty;if(le&&now-le.t<420&&Math.hypot(e.clientX-le.x,e.clientY-le.y)<22&&S.ui.tool==='select'){S.ui.lastEmpty=null;createText(w);break}S.ui.lastEmpty={t:now,x:e.clientX,y:e.clientY};setSel(null)}break;
-    case'bvtx':if(d.moved){commit();renderCtx();render()}else render();break;
+    case'bvtx':if(d.moved){runSnapBranch(pl,pl.routes.find(q=>q.id===d.id),d.b,d.i);commit();renderCtx();render()}else render();break;
     case'bDraw':if(d.moved&&d.path&&d.path.length>1){addFreehand(d.path.filter(q=>Math.hypot(q[0]-d.w0[0],q[1]-d.w0[1])>0.9).concat([w]));if(S.ui.draft&&S.ui.draft.pts.length)finishDraft();else render()}else{markTool('route');toast('Tap to place the branch points; double-tap or Done to finish');render()}renderTree();break;
     case'deselect':setSel(null);break;
     case'draftStart':if(d.moved)addFreehand((d.path||[d.w0]).concat([w]));else render();break;
@@ -1302,9 +1334,7 @@ ctxEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INP
 
 /* ---------- panels ---------- */
 function renderStatic(){
-  $('#offList').innerHTML=Object.keys(OFF).map(n=>`<button class="btn" data-act="form" data-team="O" data-name="${n}">${n}</button>`).join('');
-  $('#defList').innerHTML=Object.keys(DEF).map(n=>`<button class="btn" data-act="form" data-team="D" data-name="${n}">${n}${DEF[n].z?' <span class="muted">+ zones</span>':''}</button>`).join('');
-  $('#frontList').innerHTML=Object.keys(FRONTS).map(n=>`<button class="btn" data-act="front" data-name="${n}">${n}</button>`).join('');
+  renderForms();
   $('#conceptList').innerHTML=Object.keys(CONCEPTS).map(k=>`<button class="btn" data-act="concept" data-name="${k}">${CONCEPTS[k]}</button>`).join('');
   $('#catSel').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
   const desc={route:'pass route or run path',option:'option / read route, alternate path',motion:'pre-snap motion (zig-zag)',block:'block (ends in a T)'};
@@ -1329,6 +1359,7 @@ function syncSettingsUI(){
   $$('[data-seg]').forEach(g=>{const k=g.dataset.seg;g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(st[k])===b.dataset.val))});
   $('#vDown').textContent=st.down+' yds';$('#vBack').textContent=st.back+' yds';
   $('#vBallOn').textContent=st.ballOn<50?'own '+st.ballOn:st.ballOn>50?'opp '+(100-st.ballOn):'50';
+  {const i=$('#dmapIn');if(i&&document.activeElement!==i)i.value=st.dmap||''}
   applyTheme();
 }
 document.addEventListener('input',e=>{
@@ -1383,14 +1414,14 @@ async function loadPlay(id){
   S.play=normPlay(clone(p));S.dirty=false;S.ui.sel=null;S.ui.draft=null;S.view={z:1,px:0,py:0};
   resetHistory();persist();syncHeader();renderCtx();render();renderBook();renderTree();closeIfMobile();toast(`Opened “${p.name}”`);
 }
-function syncHeader(){$('#playName').value=S.play.name;$('#catSel').value=S.play.category;$('#notes').value=S.play.notes||'';$$('[data-meta]').forEach(i=>i.value=S.play[i.dataset.meta]||'');updPageHead();renderAssign(true)}
+function syncHeader(){placeRunBox();$('#playName').value=S.play.name;$('#catSel').value=S.play.category;$('#notes').value=S.play.notes||'';$$('[data-meta]').forEach(i=>i.value=S.play[i.dataset.meta]||'');updPageHead();renderAssign(true)}
 $('#playName').addEventListener('input',e=>{S.play.name=e.target.value;S.dirty=true;persist();updUndo();updPageHead()});
 $$('[data-meta]').forEach(i=>{i.addEventListener('input',e=>{S.play[i.dataset.meta]=e.target.value;S.dirty=true;persist();updUndo();updPageHead();renderAssign()});i.addEventListener('change',()=>commit());i.addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()})});
 $('#assignList').addEventListener('input',e=>{const k=e.target.dataset.akey;if(!k)return;const v=e.target.value;if(v.trim())S.play.assign[k]=v;else delete S.play.assign[k];S.dirty=true;persist();updUndo();renderAssign()});
 $('#assignList').addEventListener('change',e=>{if(e.target.dataset.akey)commit()});
 $('#assignList').addEventListener('keydown',e=>{if(e.key==='Enter'){const ins=[...$('#assignList').querySelectorAll('input')],i=ins.indexOf(e.target);if(ins[i+1])ins[i+1].focus();else e.target.blur()}});
 $('#playName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-$('#catSel').addEventListener('change',e=>{S.play.category=e.target.value;commit();render()});
+$('#catSel').addEventListener('change',e=>{S.play.category=e.target.value;commit();render();placeRunBox();renderFloat()});
 $('#notes').addEventListener('input',e=>{S.play.notes=e.target.value;S.dirty=true;persist();updUndo()});
 $('#bookQ').addEventListener('input',e=>{S.ui.bookQ=e.target.value;renderBook()});
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
@@ -1410,7 +1441,7 @@ $('#fileIn').addEventListener('change',async e=>{
 /* ---------- playbook page: route names, assignments, page & call-sheet layouts ---------- */
 function routeName(play,r){
   const sty=r.style||'route';
-  if(sty==='block')return'Block';if(sty==='motion')return'Motion';
+  if(sty==='block'||r.tgt)return blockName(play,r);if(sty==='motion')return'Motion';
   let n=r.name||'';
   if(!n){const p=r.pid&&play.players.find(q=>q.id===r.pid),a=routeAbs(play,r);
     if(!p||!a||a.length<2)return sty==='option'?'Option':'Route';
@@ -1437,7 +1468,9 @@ function assignments(play){
     else if(p.label==='QB')sg=play.concept?play.concept+' — read':play.category==='Run'?'Hand off':'';
     else sg=pass?'Protect / check release':'';
     rows.push({key:p.id,label:p.label||'?',ol:false,sugg:sg,text:A[p.id]||''})});
-  if(off.some(p=>OL.has(p.label)))rows.push({key:'OL',label:'OL',ol:true,sugg:play.protection||(play.routes.some(r=>{const p=off.find(q=>q.id===r.pid);return p&&OL.has(p.label)})?'Block':''),text:A.OL||''});
+  const olR=off.filter(p=>OL.has(p.label)).sort((a,b)=>a.x-b.x),perOL=olR.some(p=>play.routes.some(r=>r.pid===p.id&&(r.tgt||r.btype)));
+  if(perOL)olR.forEach(p=>{const rs=play.routes.filter(r=>r.pid===p.id);rows.push({key:p.id,label:olName(play,p),ol:false,sugg:rs.map(r=>routeName(play,r)).join(' · '),text:A[p.id]||''})});
+  else if(off.some(p=>OL.has(p.label)))rows.push({key:'OL',label:'OL',ol:true,sugg:play.protection||(play.routes.some(r=>{const p=off.find(q=>q.id===r.pid);return p&&OL.has(p.label)})?'Block':''),text:A.OL||''});
   play.players.filter(p=>p.team==='D'&&(p.tech||play.routes.some(r=>r.pid===p.id))).sort((a,b)=>a.x-b.x).forEach(p=>{const parts=[];if(p.tech)parts.push(p.tech.t==='sh'?'Shade':p.tech.t+' tech');play.routes.filter(r=>r.pid===p.id).forEach(r=>parts.push(routeName(play,r)));rows.push({key:p.id,label:p.label,ol:false,sugg:parts.join(' → '),text:A[p.id]||''})});
   return rows;
 }
@@ -1588,7 +1621,7 @@ const A={
   clearRoutes:()=>{S.play.routes=[];S.ui.draft=null;if(S.ui.sel&&S.ui.sel.k==='route')S.ui.sel=null;commit();renderCtx();render();toast('Routes cleared')},
   clearAll:async()=>{if(!(await confirmModal('Clear everything on the field?','Clear')))return;Object.assign(S.play,{players:[],routes:[],texts:[],zones:[]});S.ui.sel=null;S.ui.draft=null;commit();renderCtx();render()},
   route:d=>{const p=S.ui.sel&&S.ui.sel.k==='pl'&&findP(S.ui.sel.id);if(!p)return toast('Select a receiver first');setRoute(S.play,p,d.name);commit();render();toast(`${p.label}: ${ROUTES[d.name].n}`)},
-  routeFlip:()=>{const p=S.ui.sel&&findP(S.ui.sel.id);if(!p)return;S.play.routes.filter(r=>r.pid===p.id).forEach(r=>{r.pts=r.pts.map(q=>[-q[0],q[1],...q.slice(2)]);r.ox=-(r.ox||0);(r.br||[]).forEach(b=>{b.pts=b.pts.map(q=>[-q[0],q[1],...q.slice(2)])});S.play.texts.forEach(t=>{if(t.att&&t.att.r===r.id)t.ax=f(-(t.ax||0))})});commit();render()},
+  routeFlip:()=>{const p=S.ui.sel&&findP(S.ui.sel.id);if(!p)return;S.play.routes.filter(r=>r.pid===p.id).forEach(r=>{r.pts=r.pts.map(q=>[-q[0],q[1],...q.slice(2)]);r.ox=-(r.ox||0);(r.br||[]).forEach(b=>{b.pts=b.pts.map(q=>[-q[0],q[1],...q.slice(2)])});S.play.texts.forEach(t=>{if(t.att&&t.att.r===r.id)t.ax=f(-(t.ax||0))});if(r.tgt)r.tgt.sh=-(r.tgt.sh||0);(r.br||[]).forEach(b=>{if(b.tgt)b.tgt.sh=-(b.tgt.sh||0)})});commit();render()},
   clearPR:()=>{const p=S.ui.sel&&findP(S.ui.sel.id);if(!p)return;S.play.routes=S.play.routes.filter(r=>r.pid!==p.id);commit();render()},
   concept:d=>{applyConcept(S.play,d.name);commit();render();toast(CONCEPTS[d.name]+' drawn');closeIfMobile()},
   blocks:d=>{applyBlocks(S.play,d.kind);commit();render();closeIfMobile()},
@@ -1626,6 +1659,18 @@ const A={
   techSide:()=>{const o=selObj();if(!o||!o.tech)return;o.tech.s=-o.tech.s;o.tech.free=false;anchorDL(S.play);commit();renderCtx();render()},
   techClear:()=>{const o=selObj();if(!o||!o.tech)return;delete o.tech;commit();renderCtx();render()},
   addShade:d=>{const p=addDL(S.play,d.t,+d.s);commit();markTool('select');setSel({k:'pl',id:p.id});toast(`${p.label} added: ${TECH_NAME(d.t)}${d.t==='sh'?'':' technique'}`)},
+  formI:d=>applyForm(d.team,d.id),
+  fedit:d=>{S.ui.fedit=S.ui.fedit===d.team?null:d.team;renderForms()},
+  fsave:async d=>{const L=getForms(d.team),it=L.find(x=>x.id===d.id);if(!it)return;const T=d.team==='O'?'O':'D';if(!S.play.players.some(p=>p.team===T)){toast('Put the '+(T==='O'?'offense':'defense')+' on the field first');return}
+    if(!(await confirmModal(`Save what's on the field over “${it.name}”?`,'Save')))return;Object.assign(it,snapTeam(S.play,d.team));if(it.id.startsWith('b:'))it.id='c:'+uid();setForms(d.team,L);renderForms();toast(`Saved over “${it.name}”`)},
+  fren:async d=>{const L=getForms(d.team),it=L.find(x=>x.id===d.id);if(!it)return;const n=await promptModal('Rename button',it.name,'Rename');if(n==null||!n.trim())return;it.name=n.trim().slice(0,40);if(it.id.startsWith('b:'))it.id='c:'+uid();setForms(d.team,L);renderForms()},
+  fmove:d=>{const L=getForms(d.team),i=L.findIndex(x=>x.id===d.id),j=i+ +d.dir;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];setForms(d.team,L);renderForms()},
+  fdel:async d=>{const L=getForms(d.team),it=L.find(x=>x.id===d.id);if(!it)return;if(!(await confirmModal(`Delete the “${it.name}” button? (Reset to defaults brings the built-ins back.)`,'Delete')))return;setForms(d.team,L.filter(x=>x!==it));renderForms()},
+  fnew:async d=>{const T=d.team==='O'?'O':'D';if(!S.play.players.some(p=>p.team===T)){toast('Put the '+(T==='O'?'offense':'defense')+' on the field first');return}
+    const n=await promptModal('Name the new button',d.team==='O'?(S.play.formation||'My formation'):(S.play.defense||'My front'),'Save');if(n==null||!n.trim())return;const L=getForms(d.team);L.push({id:'c:'+uid(),name:n.trim().slice(0,40),...snapTeam(S.play,d.team)});setForms(d.team,L);renderForms();toast(`Added “${n.trim()}”`)},
+  freset:async d=>{if(!(await confirmModal('Reset these buttons to the built-in defaults? Your custom buttons in this list will be removed.','Reset')))return;setForms(d.team,null);renderForms();toast('Buttons reset')},
+  runc:d=>{if(applyRun(S.play,d.k,S.play.rdir||1)){S.ui.sel=null;S.ui.draft=null;commit();syncHeader();renderCtx();render();renderTree();renderAssign(true);toast(`${RUNC[d.k]} ${(S.play.rdir||1)>0?'right':'left'} — blocks attached to the defense`);closeIfMobile()}},
+  runDir:d=>{const nd=+d.dir;if((S.play.rdir||1)!==nd){S.play.rdir=nd;commit()}placeRunBox()},
   front:d=>{placeFront(S.play,d.name);S.ui.sel=null;S.ui.draft=null;commit();renderCtx();render();renderTree();toast(`${d.name} front — snapped to the O-line`);closeIfMobile()},
   addDLbtn:()=>{const p=addDL(S.play,'3',1);commit();markTool('select');setSel({k:'pl',id:p.id});closeIfMobile();toast('Pick a technique for the new DL')},
   sheetToggle:()=>setSheetOpen(!$('#sheetBox').classList.contains('open')),
@@ -1665,7 +1710,7 @@ function boot(){
   S.ui.curved=S.settings.curved!==false;
   renderStatic();
   if(!lsGet(LS.seeded,false)){if(!getBook().length)setBook(samplePlays());lsSet(LS.seeded,true)}
-  seedGreece();
+  seedGreece();seedRun();
   const cur=lsGet(LS.cur,null);
   if(cur&&cur.play){S.play=normPlay(cur.play);S.dirty=!!cur.dirty}
   else{S.play=blankPlay();placeFormation(S.play,'O','Shotgun 2x2');S.dirty=false}
@@ -1688,7 +1733,8 @@ const lineType=r=>r.dash==='dot'?'dot':r.style==='option'?'dash':r.style==='rout
 function lineIcon(t){const p='<path d="M2 8H24"',e='stroke="currentColor" stroke-width="2.4" fill="none"';
   return`<svg width="26" height="16" viewBox="0 0 26 16">${t==='dash'?p+` ${e} stroke-dasharray="5 3"/>`:t==='dot'?p+` ${e} stroke-dasharray="0.1 4.5" stroke-linecap="round"/>`:t==='motion'?`<path d="M2 8l2.5-4 4 8 4-8 4 8 4-8 3.5 4" ${e} stroke-width="1.8" stroke-linejoin="round"/>`:t==='block'?`<path d="M2 8H22M22 3V13" ${e} stroke-linecap="round"/>`:p+` ${e}/>`}</svg>`}
 function endIcon(t){const e='stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"';
-  return`<svg width="26" height="16" viewBox="0 0 26 16">${t==='t'?`<path d="M2 8H21M21 3V13" ${e}/>`:t==='none'?`<path d="M2 8H23" ${e}/>`:t==='dot'?`<path d="M2 8H18" ${e}/><circle cx="20.5" cy="8" r="3" fill="currentColor"/>`:`<path d="M2 8H17" ${e}/><path d="M15 3l8 5-8 5z" fill="currentColor"/>`}</svg>`}
+  return`<svg width="26" height="16" viewBox="0 0 26 16">${t==='t'?`<path d="M2 8H21M21 3V13" ${e}/>`:t==='none'?`<path d="M2 8H23" ${e}/>`:t==='dot'?`<path d="M2 8H18" ${e}/><circle cx="20.5" cy="8" r="3" fill="currentColor"/>`:t==='cut'?`<path d="M2 8H11l2.5-4 3 8 3-8 3 8" ${e} stroke-linejoin="round"/>`:t==='mesh'?`<path d="M2 8H15" ${e}/><circle cx="19.5" cy="8" r="3.6" ${e}/>`:`<path d="M2 8H17" ${e}/><path d="M15 3l8 5-8 5z" fill="currentColor"/>`}</svg>`;
+}
 const widthIcon=w=>`<svg width="26" height="16" viewBox="0 0 26 16"><path d="M2 8H24" stroke="currentColor" stroke-width="${w<1?1.4:w>1?4.4:2.6}" stroke-linecap="round"/></svg>`;
 /* ---- rendering helpers ---- */
 function subSVG(p,o,R){
@@ -1721,7 +1767,7 @@ function routesSVG(play,o,sel){
   return s;
 }
 /* live yards / angles: depth from the LOS at each break ("12 Yds"), segment length ("6 yd"), heading angle ("90°") */
-function measureSVG(play,o){
+function measureSVG0(play,o){
   let list=[];const sel=o.sel||{};
   if(o.interactive){
     if(o.draft){const d=o.draft,A=draftAnchor(play,d);if(A){const pts=d.pts.slice();if(d.live&&d.live.length){const q=d.live[d.live.length-1];pts.push([q[0]-A[0],q[1]-A[1]])}else if(d.cursor)pts.push([sn(d.cursor[0])-A[0],sn(d.cursor[1])-A[1]]);if(pts.length)list.push({pid:d.pid,ox:d.ox,oy:d.oy,pts,curved:d.curved})}}
@@ -1747,9 +1793,9 @@ function measureSVG(play,o){
 }
 function rhSVG(play,o){
   const sel=o.sel||{};if(!o.interactive||o.draft||sel.k!=='pl'||S.ui.tool!=='select')return'';
-  const p=play.players.find(q=>q.id===sel.id);if(!p||(p.team==='O'&&OL.has(p.label)))return'';
-  const R=0.9*(+o.st.psize||1),off=Math.max(R*2.7,o.hit*1.6),x=p.x,y=p.y-off,hr=Math.max(0.6,Math.min(o.hit*0.7,off-R*1.3));
-  return`<line x1="${f(x)}" y1="${f(p.y-R*1.1)}" x2="${f(x)}" y2="${f(y)}" stroke="#16a34a" stroke-width=".12" stroke-dasharray=".25 .2" pointer-events="none"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(0.5,o.hit*0.3))}" fill="#22c55e" stroke="#fff" stroke-width=".14" pointer-events="none"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(hr)}" fill="#000" fill-opacity="0" data-k="rh" data-id="${p.id}"/>`;
+  const p=play.players.find(q=>q.id===sel.id);if(!p)return'';const bk=p.team==='O'&&OL.has(p.label);
+  const R=0.9*(+o.st.psize||1),off=Math.max(R*2.7,o.hit*1.6),x=p.x,y=bk?p.y+off:p.y-off,hr=Math.max(0.6,Math.min(o.hit*0.7,off-R*1.3));
+  return`<line x1="${f(x)}" y1="${f(bk?p.y+R*1.1:p.y-R*1.1)}" x2="${f(x)}" y2="${f(y)}" stroke="#16a34a" stroke-width=".12" stroke-dasharray=".25 .2" pointer-events="none"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(0.5,o.hit*0.3))}" fill="#22c55e" stroke="#fff" stroke-width=".14" pointer-events="none"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(hr)}" fill="#000" fill-opacity="0" data-k="rh" data-id="${p.id}"${bk?' data-h="back"':''}/>`;
 }
 function deepestY(play){let m=1e9;allRoutePts(play).forEach(a=>a.forEach(q=>{if(q[1]<m)m=q[1]}));(play.players||[]).forEach(q=>{if(q.y<m)m=q.y});(play.texts||[]).forEach(t=>{const P=textPos(play,t);if(P[1]-1.6<m)m=P[1]-1.6});return m}
 /* ---- drawing: pauses and sharp turns become clean straight segments ---- */
@@ -1808,21 +1854,21 @@ function floatTarget(){
   if(s.k==='route')return{k:'route',o,br:s.b!=null&&o.br&&o.br[s.b]?s.b:null};
   return null;
 }
-function ftbPlayer(p){
+function ftbPlayer3(p){
   const row=S.ui.frow,ol=p.team==='O'&&OL.has(p.label),hasR=S.play.routes.some(r=>r.pid===p.id);
   const B=(r,ic,t)=>`<button data-fa="row" data-row="${r}" class="${row===r?'on':''}" title="${t}">${ic}<i>${t}</i></button>`;
   let h=`<div class="frow"><input class="flbl" type="text" data-fb="label" value="${esc(p.label)}" maxlength="14" style="width:${clamp(String(p.label||'').length*11+28,60,170)}px" aria-label="Player label — type to rename" title="Rename (any text)" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">`+
     B('color',`<span class="fdot" style="background:${esc(p.color||'#ffffff')}"></span>`,'Color')+B('shape',FICON.shape,'Shape')+B('note',FICON.note,'Note')+(ol?'':B('route',FICON.route,'Route'))+
     `<button data-fa="del" class="danger" title="Delete player">${ICON.trash}<i>Delete</i></button></div>`;
   if(row==='color')h+=`<div class="frow2">${PAL.map(c=>`<button class="sw ${p.color===c?'on':''}" style="background:${c}" data-fa="pcolor" data-c="${c}" aria-label="color ${c}"></button>`).join('')}</div>`;
-  else if(row==='shape'){const opts=p.team==='D'?[['tri','Auto'],['letter','Letter'],['otri','▽'],['v','V'],['x','✕'],['circle','○']]:[['circle','○ Circle'],['square','□ Square'],['tri','△'],['x','✕'],['letter','Letter']];
+  else if(row==='shape'){const opts=p.team==='D'?[['tri','Auto'],['letter','Letter'],['otri','▽'],['v','V'],['x','✕'],['circle','○'],['square','□'],['ftri','▲']]:[['circle','○ Circle'],['square','□ Square'],['tri','△'],['x','✕'],['letter','Letter']];
     h+=`<div class="frow2">${opts.map(([k,n])=>`<button data-fa="pshape" data-v="${k}" class="${(p.shape||(p.team==='D'?'tri':'circle'))===k?'on':''}">${n}</button>`).join('')}</div>`}
   else if(row==='note'){const nc=p.subc||'#dc2626';
     h+=`<div class="frow2"><textarea class="fta" rows="2" data-fb="sub" maxlength="60" placeholder="Note under player (2 lines) e.g. SEAM / POST" autocomplete="off" autocapitalize="characters" spellcheck="false">${esc(p.sub||'')}</textarea><div class="fsw">${NOTEPAL.map(c=>`<button class="sw ${nc===c?'on':''}" style="background:${c}" data-fa="subc" data-c="${c}" aria-label="note color ${c}"></button>`).join('')}</div>${p.sub?'<button data-fa="subClear">✕ Clear</button>':''}<button data-fa="done">✓ Done</button></div>`}
   else if(row==='route')h+=`<div class="frow2"><input class="fq" type="search" data-fb="rq" value="${esc(S.ui.rq||'')}" placeholder="Search routes… e.g. post, spray" autocomplete="off" enterkeyhint="go"><div class="tlist">${tplList(S.ui.rq)}</div>${hasR?`<button data-fa="tplSaveFromPl">${FICON.star} Save ${esc(p.label)}'s route as a template</button>`:''}</div>`;
   return h;
 }
-function ftbRoute(r,bi){
+function ftbRoute3(r,bi){
   const isB=bi!=null,o=isB?r.br[bi]:r,row=S.ui.frow,lt=lineType(o),en=o.end||(o.style==='block'?'t':'arrow'),w=o.w||1,bm=S.ui.bmode===r.id;
   const B=(k,ic,t,on)=>`<button data-fa="row" data-row="${k}" class="${row===k||on?'on':''}" title="${t}">${ic}<i>${t}</i></button>`;
   const col=o.color||(isB?r.color:null);
@@ -1935,7 +1981,7 @@ FICON.opt='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 function brAt(play,r,b){const a=routeAbs(play,r);return a?a[clamp(b.at|0,0,a.length-1)]:null}
 function branchObj(play,r,bi){
   const b=r.br&&r.br[bi];if(!b)return null;const O=brAt(play,r,b);if(!O)return null;
-  return{id:r.id+'~'+bi,pid:null,cpid:r.pid,ox:O[0],oy:O[1],pts:b.pts,style:b.style||'option',curved:!!b.curved,color:b.color||r.color||null,end:b.end,w:b.w||r.w,dash:b.dash,hk:'br',hid:r.id,hb:bi};
+  return{id:r.id+'~'+bi,pid:null,cpid:r.pid,ox:O[0],oy:O[1],pts:b.pts,style:b.style||'option',curved:!!b.curved,color:b.color||r.color||null,end:b.end,w:b.w||r.w,dash:b.dash,hk:'br',hid:r.id,hb:bi,tgt:b.tgt};
 }
 function allRoutePts(play){const L=[];(play.routes||[]).forEach(r=>{const a=routeAbs(play,r);if(a)L.push(a);(r.br||[]).forEach((b,i)=>{const o=branchObj(play,r,i),ba=o&&routeAbs(play,o);if(ba)L.push(ba)})});return L}
 function routeEndAbs(play,r,bi){const o=bi!=null&&r.br&&r.br[bi]?branchObj(play,r,bi):r;if(!o)return null;const a=routeAbs(play,o);return a&&a.length?a[a.length-1]:null}
@@ -2000,7 +2046,7 @@ function createText(w,opts){
   const t=Object.assign({id:uid(),x:f(sn(w[0])),y:f(sn(w[1])),text:'Text',color:S.settings.fieldStyle==='green'?'#ffffff':'#111111',size:1.2,f:'serif',b:false},opts||{});
   S.play.texts.push(t);commit();markTool('select');S.ui.frow=null;S.ui.ftxFocus=t.id;setSel({k:'tx',id:t.id});
 }
-function ftbAct(a,b,o,tg){
+function ftbAct3(a,b,o,tg){
   const sel=S.ui.sel;
   switch(a){
     case'done':if(FTB.contains(document.activeElement))document.activeElement.blur();S.ui.frow=null;FTB._sig='';if(o&&o.text!=null&&String(o.text).trim()===''){deleteSel();return'skip'}break;
@@ -2021,7 +2067,7 @@ const docSVGp=(inner,attrs)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0
 function jeTitle(play){return'Jenkins Elite '+({Pass:'Passing Game',Run:'Run Game',RPO:'RPO Game',Screen:'Screen Game',Defense:'Defense',Special:'Special Teams'}[play.category]||'Playbook')}
 function jeSheetSVG(play,st){
   const W=850,H=1100,m=24,x0=m,x1=W-m,I='#000';
-  const st2={...st,fieldStyle:'playbook',cleanField:!S.settings.sheetLines,psize:0.85,full:false};
+  const st2={...st,fieldStyle:'playbook',cleanField:!S.settings.sheetLines,psize:0.85,full:false,crop:play.category==='Run'};
   const T=(x,y,t,size,o)=>{o=o||{};return`<text x="${f(x)}" y="${f(y)}" font-family="${SERIF}" font-size="${f(size)}" fill="${I}"${o.w?` font-weight="${o.w}"`:''}${o.anchor?` text-anchor="${o.anchor}"`:''}${o.u?' text-decoration="underline"':''}>${o.raw?t:esc(t)}</text>`};
   const fld=(label,val)=>`<tspan font-weight="700" text-decoration="underline">${esc(label)}:</tspan><tspan> ${esc(String(val||'').toUpperCase())}</tspan>`;
   let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
@@ -2063,6 +2109,378 @@ function seedGreece(){
   const b=getBook();if(!b.some(q=>q.name==='Greece Mirrored Z Comeback'))setBook([...b,greecePlay()]);lsSet(K,true);
 }
 /* ================= end phase 3 ================= */
+/* ================= phase 4: run game, custom formation buttons, defender display =================
+   - blocks attach to a defender: r.tgt={id,sh} (sh -1 left shoulder, 0 head-up, 1 right shoulder); the T follows him
+   - double teams (two blocks on one defender), combos (double + a climb branch to a backer, phase-3 branch model)
+   - block types (r.btype), cut / mesh ends, hole & gap overlay, run concept presets that attach to real defenders
+   - editable formation / defense / front buttons (pd_forms_v1), defender symbol / label / size settings */
+const FORMS_KEY='pd_forms_v1',RUN_SEED='pd_seed_run_v1';
+const DNAMES={S:'SAM',M:'MIKE',W:'WILL',B:'BUCK',J:'JACK',$:'NICKEL',BN:'BANDIT',N:'NOSE',T:'TACK',E:'END',C:'CB',FS:'FS',SS:'SS',R:'ROVER',SP:'SPUR'};
+const BT={base:'Base',down:'Down',reach:'Reach',zone:'Zone',scoop:'Scoop',cut:'Cut',back:'Back',hinge:'Hinge',kick:'Kick-out',wrap:'Wrap',pull:'Pull',trap:'Trap',lead:'Lead',wham:'Wham',stalk:'Stalk',climb:'Climb',pin:'Pin'};
+const BT_ORDER=['base','down','reach','zone','cut','kick','wrap','pull','trap','lead','back','hinge','stalk'];
+const RUNC={iz:'Inside Zone',oz:'Outside Zone',duo:'Duo',power:'Power',counter:'Counter (GT)',trap:'Trap',iso:'Iso',toss:'Toss / Sweep',dart:'Dart'};
+FICON.block='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="18" r="2.4"/><path d="M7.5 16 15 7"/><path d="m11.8 4.6 6.4 5.4"/></svg>';
+FICON.tgt='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
+FICON.dbl='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20 10.5 9M19 20 13.5 9M8 7.5h8"/></svg>';
+FICON.combo='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 21 10 13M17 21l-5-8M8.5 11.5h6"/><path d="M13 12 17 5M14.5 3.6l5 2.6" stroke-dasharray="2.6 2"/></svg>';
+FICON.run='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><path d="M8 17c4-1 7-5 8-11"/><path d="m13 7.5 3-2.5 2.5 3"/></svg>';
+/* ---------- defender display ---------- */
+function dLab(p,st){const l=p.label||'';if(p.team!=='D')return l;const m=(st||S.settings).dlab;
+  if(m==='names')return DNAMES[l]||l;
+  if(m==='custom'){const c=parseDmap((st||S.settings).dmap);return c[l]||DNAMES[l]||l}
+  return l}
+function parseDmap(t){const o={};String(t||'').split(/[,;\n]+/).forEach(x=>{const m=x.split('=');if(m.length===2&&m[0].trim())o[m[0].trim()]=m[1].trim().slice(0,6)});return o}
+const pR=(p,st)=>0.9*(+(st||S.settings).psize||1)*(p&&p.team==='D'?(+(st||S.settings).dsize||1):1);
+/* ---------- attached blocks ---------- */
+function tgtEnd(play,t,prev){
+  const d=play.players.find(q=>q.id===t.id);if(!d||!prev)return null;
+  const R=pR(d),bx=d.x+(t.sh||0)*R*0.55,by=d.y;let ux=prev[0]-bx,uy=prev[1]-by;const l=Math.hypot(ux,uy);
+  if(l<0.05){ux=0;uy=1}else{ux/=l;uy/=l}
+  return[f(bx+ux*R*1.05),f(by+uy*R*1.05)];
+}
+function routeAbs(play,r){
+  const a=routeAbs0(play,r);
+  if(a&&r.tgt&&a.length>1){const E=tgtEnd(play,r.tgt,a[a.length-2]);if(E){const L=a[a.length-1];a[a.length-1]=L.length>2?[E[0],E[1],L[2]]:E}}
+  return a;
+}
+/* keep the stored last point in step with the defender (so older copies of the app still draw it right); drop dead targets */
+function syncTgt(play){
+  (play.routes||[]).forEach(r=>{
+    if(r.tgt){const a=play.players.some(q=>q.id===r.tgt.id)?routeAbs(play,r):null;
+      if(!a)delete r.tgt;else if(r.pts.length){const A=a[0],E=a[a.length-1],i=r.pts.length-1;r.pts[i]=[f(E[0]-A[0]),f(E[1]-A[1]),...r.pts[i].slice(2)]}}
+    (r.br||[]).forEach((b,bi)=>{if(!b.tgt)return;if(!play.players.some(q=>q.id===b.tgt.id)){delete b.tgt;return}
+      const o=branchObj(play,r,bi),a=o&&routeAbs(play,o);if(a&&b.pts.length){const E=a[a.length-1],i=b.pts.length-1;b.pts[i]=[f(E[0]-o.ox),f(E[1]-o.oy),...b.pts[i].slice(2)]}});
+  });
+}
+function flipRun(play){(play.routes||[]).forEach(r=>{if(r.tgt)r.tgt.sh=-(r.tgt.sh||0);(r.br||[]).forEach(b=>{if(b.tgt)b.tgt.sh=-(b.tgt.sh||0)})});if(play.rdir)play.rdir=-play.rdir}
+const findIn=(play,id)=>play.players.find(q=>q.id===id);
+function nearSh(p,d){const dx=p.x-d.x;return Math.abs(dx)<0.6?0:dx>0?1:-1}
+function canSnap(play,p,r){if(!p||p.team!=='O')return false;if(r.style==='block')return true;return play.category==='Run'&&!['QB','RB','TB','HB'].includes(p.label)}
+function nearestDef(play,w,maxd,skip){let best=null,bd=maxd;play.players.forEach(q=>{if(q.team!=='D'||q.id===skip)return;const d=Math.hypot(q.x-w[0],q.y-w[1]);if(d<bd){bd=d;best=q}});return best}
+function snapR(){return Math.max(1.5,1.7*0.9*(+S.settings.psize||1)*(+S.settings.dsize||1))}
+function runSnap(play,r){
+  const p=r.pid&&findIn(play,r.pid);if(!canSnap(play,p,r))return false;const a=routeAbs0(play,r);if(!a||a.length<2)return false;
+  const d=nearestDef(play,a[a.length-1],snapR());if(!d)return false;
+  r.tgt={id:d.id,sh:nearSh(p,d)};r.style='block';delete r.dash;if(r.end==='arrow')delete r.end;doubleFix(play,d.id);return true;
+}
+function runSnapEnd(play,r,i){if(!r||i!==r.pts.length-1)return;if(runSnap(play,r)){S.ui.frow=null;toast('Block attached to '+dLab(findIn(play,r.tgt.id)))}}
+function runSnapBranch(play,r,bi,i){const b=r&&r.br&&r.br[bi];if(!b||i!==b.pts.length-1)return;const o=branchObj(play,r,bi),a=o&&routeAbs0(play,o);if(!a)return;
+  const d=nearestDef(play,a[a.length-1],snapR(),r.tgt&&r.tgt.id);if(d){b.tgt={id:d.id,sh:0};b.end='t';toast('Climb attached to '+dLab(d))}}
+function blocksOn(play,did){return play.routes.filter(r=>r.tgt&&r.tgt.id===did)}
+function doubleFix(play,did){const bl=blocksOn(play,did).map(r=>({r,p:findIn(play,r.pid)})).filter(x=>x.p).sort((a,b)=>a.p.x-b.p.x);
+  if(bl.length<2)return;bl.forEach((x,i)=>x.r.tgt.sh=i===0?-1:i===bl.length-1?1:0)}
+/* ---------- run-game geometry helpers (yards; d = play side, +1 right / -1 left) ---------- */
+function runCtx(play,d){
+  const bx=play.ball,O=play.players.filter(p=>p.team==='O'),D=play.players.filter(p=>p.team==='D');
+  const ol=O.filter(p=>OL.has(p.label)).sort((a,b)=>a.x-b.x);
+  const C=ol.length?ol.reduce((a,b)=>Math.abs(b.x-bx)<Math.abs(a.x-bx)?b:a):null;
+  const edgeL=ol.length?ol[0].x:bx-4.4,edgeR=ol.length?ol[ol.length-1].x:bx+4.4;
+  const tes=O.filter(p=>!OL.has(p.label)&&p.label!=='QB'&&p.y<=1.9&&((p.x<edgeL&&edgeL-p.x<4.6)||(p.x>edgeR&&p.x-edgeR<4.6)));
+  const wings=O.filter(p=>!OL.has(p.label)&&p.label!=='QB'&&!tes.includes(p)&&p.y>1.9&&p.y<3.6&&((p.x<edgeL&&edgeL-p.x<4.2)||(p.x>edgeR&&p.x-edgeR<4.2)));
+  const line=[...ol,...tes].sort((a,b)=>a.x-b.x);
+  const qb=O.find(p=>p.label==='QB');
+  const backs=O.filter(p=>!OL.has(p.label)&&p!==qb&&!tes.includes(p)&&!wings.includes(p)&&p.y>=2.4&&Math.abs(p.x-bx)<4.5);
+  const tb=backs.find(p=>['RB','TB','HB'].includes(p.label))||backs.slice().sort((a,b)=>b.y-a.y)[0]||null;
+  const fb=backs.find(p=>p!==tb&&['F','FB','H'].includes(p.label))||backs.find(p=>p!==tb)||wings[0]||null;
+  const wr=O.filter(p=>!OL.has(p.label)&&p!==qb&&!tes.includes(p)&&!backs.includes(p)&&!wings.includes(p));
+  const lo=Math.min(edgeL,...tes.map(t=>t.x))-5,hi=Math.max(edgeR,...tes.map(t=>t.x))+5;
+  const DL=D.filter(q=>q.y>=-2.7&&q.x>=lo&&q.x<=hi),LB=D.filter(q=>!DL.includes(q)&&q.y>=-9&&q.x>=lo-2&&q.x<=hi+2),DB=D.filter(q=>!DL.includes(q)&&!LB.includes(q));
+  const ps=line.filter(p=>C&&(p.x-C.x)*d>0.3).sort((a,b)=>(a.x-b.x)*d),bs=line.filter(p=>C&&(p.x-C.x)*d<-0.3).sort((a,b)=>(b.x-a.x)*d);
+  return{bx,d,ol,C,line,tes,wings,qb,tb,fb,wr,DL,LB,DB,ps,bs,used:new Set(),D};
+}
+function pickDef(K,list,x,pref){let best=null,bs=1e9;list.forEach(q=>{if(K.used.has(q.id))return;const s=Math.abs(q.x-x)+(pref?pref(q):0);if(s<bs){bs=s;best=q}});return best}
+function manIn(K,b,lo,hi){/* DL whose offset from b (in the play direction) is in [lo,hi] */let best=null,bs=1e9;K.DL.forEach(q=>{if(K.used.has(q.id))return;const o=(q.x-b.x)*K.d;if(o>=lo&&o<=hi&&Math.abs(o)<bs){bs=Math.abs(o);best=q}});return best}
+function clearRoutesOf(play,p){play.routes=play.routes.filter(r=>r.pid!==p.id)}
+function blk(play,p,def,type,opt){opt=opt||{};if(!opt.keep)clearRoutesOf(play,p);
+  const pts=(opt.path||[]).map(q=>q.length>2?[f(q[0]-p.x),f(q[1]-p.y),q[2]]:[f(q[0]-p.x),f(q[1]-p.y)]);pts.push([f(def.x-p.x),f(def.y-p.y)]);
+  const r=mkRoute(p.id,pts,'block',!!opt.curved);r.tgt={id:def.id,sh:opt.sh!=null?opt.sh:nearSh(p,def)};r.btype=type;if(opt.end)r.end=opt.end;play.routes.push(r);return r}
+function freeBlk(play,p,pts,type,opt){opt=opt||{};if(!opt.keep)clearRoutesOf(play,p);const r=mkRoute(p.id,pts.map(q=>[f(q[0]),f(q[1])]),'block',false);r.btype=type;if(opt.end)r.end=opt.end;play.routes.push(r);return r}
+function climb(play,r,lb){const a=routeAbs(play,r);if(!a)return;const at=a.length-1,O=a[at];
+  r.br=[{at,pts:[[f(lb.x-O[0]),f(lb.y-O[1])]],style:S.settings.climb==='solid'?'route':'option',end:'t',tgt:{id:lb.id,sh:0}}]}
+function makeDouble(play,K,a,b,dl,lb,climber,types){
+  const ra=blk(play,a,dl,types?types[0]:'base'),rb=blk(play,b,dl,types?types[1]:'base');doubleFix(play,dl.id);K.used.add(dl.id);
+  if(lb){const c=climber||([a,b].sort((x,y)=>Math.abs(x.x-lb.x)-Math.abs(y.x-lb.x))[0]);climb(play,c===a?ra:rb,lb);K.used.add(lb.id)}
+  return[ra,rb];
+}
+function pullPath(p,holeX,d,deep){const y=p.y+(deep||PULLD||1.1);return[[p.x+d*0.7,y],[holeX-d*1.0,y]]}
+let PULLD=0;
+function wrapPath(p,holeX,d){return[...pullPath(p,holeX,d),[holeX,0.6]]}
+function along(path,y){for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1]){const t=(y-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,y]}}return path[path.length-1]}
+/* ---------- backfield ---------- */
+function rbTrack(play,K,rb,holeX,o){o=o||{};if(!rb)return null;clearRoutesOf(play,rb);const d=K.d;
+  const pts=[],qb=K.qb;if(o.counter)pts.push([rb.x-d*1.0,rb.y-0.4]);
+  if(qb&&!o.wide){const gun=qb.y>=3.5,M=gun?[qb.x+d*0.6,qb.y-1.4]:[K.bx+(holeX-K.bx)*0.42,qb.y+1.25];if((M[1]<rb.y-0.3||gun)&&Math.hypot(M[0]-rb.x,M[1]-rb.y)>0.8)pts.push(M)}
+  if(o.wide){pts.push([rb.x+d*2.5,rb.y-0.8]);pts.push([holeX,0.6]);pts.push([holeX+d*1.2,-5])}
+  else{pts.push([holeX,1.6]);pts.push([holeX+d*0.4,-5])}
+  const r=mkRoute(rb.id,pts.map(q=>[f(q[0]-rb.x),f(q[1]-rb.y)]),'route',false);r.name=o.name||'Track';play.routes.push(r);
+  if(o.cut){const a=routeAbs(play,r),at=pts.length-1,V=a[at];r.br=[{at,pts:[[f(-d*3.2),f(-5-V[1])]],style:'option'}]}
+  return r;
+}
+function meshPt(play,rbRoute,qb){if(!rbRoute)return null;const a=routeAbs(play,rbRoute);if(!a||a.length<2)return null;const gun=qb.y>=3.5;if(gun)return a[1];return a.length>3?a[a.length-3]:along(a,qb.y+1.2)}
+function qbPath(play,K,qb,kind,mesh){if(!qb)return null;clearRoutesOf(play,qb);const d=K.d;let pts;
+  if(kind==='toss'){const r=mkRoute(qb.id,[[f(d*1.0),f(0.3)]],'route',false);r.end='none';play.routes.push(r);return r}
+  if(!mesh)mesh=[qb.x+d*1.2,qb.y+1.2];
+  if(kind==='rev')pts=[[qb.x-d*0.7,qb.y+0.9,'c'],[mesh[0]-d*0.5,mesh[1]+0.2,'c'],[mesh[0]-d*0.35,mesh[1]]];
+  else pts=[[mesh[0]-d*0.55,mesh[1]]];
+  const r=mkRoute(qb.id,pts.map(q=>q.length>2?[f(q[0]-qb.x),f(q[1]-qb.y),q[2]]:[f(q[0]-qb.x),f(q[1]-qb.y)]),'route',kind==='rev');r.end='mesh';r.name=kind==='rev'?'Reverse pivot':'Open & hand off';play.routes.push(r);
+  if(kind==='fake'){const a=routeAbs(play,r);r.br=[{at:a.length-1,pts:[[f(-d*3.5),f(1.6)],[f(-d*6),f(0.4)]],style:'option',curved:true}];r.name='Hand off · boot fake'}
+  return r;
+}
+function tossPath(play,K,qb,rb,edgeX){const d=K.d;if(!qb||!rb)return;clearRoutesOf(play,qb);clearRoutesOf(play,rb);
+  const catchP=[rb.x+d*2.6,rb.y-0.6];const p=mkRoute(qb.id,[[f(catchP[0]-qb.x),f(catchP[1]-qb.y)]],'option',false);p.name='Pitch';play.routes.push(p);
+  const r=mkRoute(rb.id,[[f(catchP[0]-rb.x),f(catchP[1]-rb.y)],[f(edgeX+d*3-rb.x),f(0.4-rb.y)],[f(edgeX+d*4.5-rb.x),f(-5-rb.y)]],'route',true);r.name='Toss';play.routes.push(r);
+}
+function stalkWRs(play,K){K.wr.forEach(w=>{const c=pickDef(K,K.DB.concat(K.LB),w.x,q=>Math.abs(q.y-w.y)*0.3);if(c&&Math.abs(c.x-w.x)<9){K.used.add(c.id);blk(play,w,c,'stalk',{sh:0})}})}
+/* ---------- run concept presets ---------- */
+function holeX(K,kind){const d=K.d,ps=K.ps,C=K.C||{x:K.bx};const G=ps[0],T=ps[1],E=ps[ps.length-1];
+  switch(kind){case'A':return C.x+d*1.1;case'B':return G&&T?(G.x+T.x)/2:C.x+d*3.3;case'C':return T?T.x+d*1.1:C.x+d*5.5;case'edge':return(E?E.x:C.x+d*4.4)+d*1.4}}
+function applyRun(play,key,d,opt){
+  opt=opt||{};d=d||play.rdir||1;play.rdir=d;play.category='Run';
+  const K=runCtx(play,d);if(!K.C){toast('Load an offense with an O-line first');return false}
+  PULLD=K.qb&&K.qb.y<3.5?Math.max(1.1,K.qb.y+1.35-(K.C.y||1)):1.1;
+  K.line.forEach(p=>clearRoutesOf(play,p));[K.qb,K.tb,K.fb,...K.wings].forEach(p=>p&&clearRoutesOf(play,p));
+  const C=K.C,ps=K.ps,bs=K.bs,side=d>0?'Right':'Left';
+  const psLB=()=>pickDef(K,K.LB,holeX(K,'B'),q=>(q.x-C.x)*d<-1?3:0),bsLB=()=>pickDef(K,K.LB,C.x-d*1.5,q=>(q.x-C.x)*d>2.5?3:0);
+  const zone=(mode)=>{/* mode: iz | oz | duo */
+    const order=[...ps.slice().reverse(),C,...bs];/* playside edge first */
+    const man=new Map();
+    order.forEach(b=>{const m=manIn(K,b,mode==='duo'?-0.7:-0.45,mode==='oz'?2.1:1.75);if(m&&![...man.values()].includes(m))man.set(b,m)});
+    const done=new Set();
+    order.forEach((u,i)=>{if(done.has(u)||man.has(u))return;
+      const c=order.slice(0,i).reverse().find(x=>man.has(x)&&!done.has(x)&&Math.abs(x.x-u.x)<4.8);
+      if(c){const m=man.get(c);const lb=mode==='duo'?pickDef(K,K.LB,m.x,null):pickDef(K,K.LB,m.x+d*1.2,q=>(q.x-m.x)*d<-3?2:0);
+        makeDouble(play,K,c,u,m,lb,null,mode==='duo'?['base','base']:['zone','zone']);done.add(c);done.add(u);return}
+      const back=order.indexOf(u)>=order.indexOf(C)&&(u.x-C.x)*d<-0.3;
+      const lb=!back&&pickDef(K,K.LB,u.x+d*1.5,null);
+      if(lb){K.used.add(lb.id);blk(play,u,lb,'climb',{path:[[u.x+d*(mode==='duo'?0.2:1.0),u.y-1.6]],sh:mode==='duo'?0:d});done.add(u);return}
+      freeBlk(play,u,mode==='oz'&&order.indexOf(u)===order.length-1?[[d*1.2,-1.0]]:[[d*1.3,-1.1]],mode==='oz'&&order.indexOf(u)===order.length-1?'cut':'zone',{end:mode==='oz'&&order.indexOf(u)===order.length-1?'cut':undefined});done.add(u)});
+    man.forEach((m,b)=>{if(done.has(b))return;K.used.add(m.id);const last=order.indexOf(b)===order.length-1&&mode==='oz';
+      blk(play,b,m,last?'cut':mode==='oz'?'reach':mode==='duo'?'base':'zone',{sh:mode==='duo'?0:d,end:last?'cut':undefined,path:mode==='duo'?[]:[[b.x+d*0.6,b.y-0.5]]});done.add(b)});
+  };
+  const downFront=()=>{/* power / counter / dart front side: down blocks, the uncovered guard doubles with the tackle up to the backside backer */
+    const man=new Map();
+    ps.slice().reverse().forEach(b=>{const m=manIn(K,b,b===ps[0]?-2.4:-1.9,0.3);if(m&&![...man.values()].includes(m))man.set(b,m)});
+    const G=ps[0],T=ps[1];let dbl=null;
+    if(G&&!man.has(G)&&T&&man.has(T)){const m=man.get(T),lb=bsLB();makeDouble(play,K,G,T,m,lb,G,['down','down']);dbl=[G,T]}
+    else if(G&&man.has(G)&&T&&!man.has(T)&&(man.get(G).x-G.x)*d>-1.7){const m=man.get(G),lb=bsLB();makeDouble(play,K,G,T,m,lb,T,['down','down']);dbl=[G,T]}
+    man.forEach((m,b)=>{if(dbl&&dbl.includes(b))return;K.used.add(m.id);blk(play,b,m,'down')});
+    ps.forEach(b=>{if(man.has(b)||(dbl&&dbl.includes(b)))return;const lb=bsLB();if(lb){K.used.add(lb.id);blk(play,b,lb,'climb',{path:[[b.x-d*0.6,b.y-1.5]],sh:-d})}else freeBlk(play,b,[[-d*1.2,-1.2]],'down')});
+    const m=manIn(K,C,-2.4,0.45);if(m){K.used.add(m.id);blk(play,C,m,'back',{sh:-d})}else freeBlk(play,C,[[-d*1.2,-1.0]],'back');
+  };
+  const emol=()=>{const out=ps.length?ps[ps.length-1].x:C.x+d*4.4;return pickDef(K,K.D.filter(q=>q.y>=-3.2&&(q.x-out)*d>0.2&&(q.x-out)*d<6),out+d*1.5,null)||pickDef(K,K.LB.concat(K.DB).filter(q=>(q.x-out)*d>-0.5&&(q.x-out)*d<6&&q.y>-5.5),out+d*2,q=>Math.abs(q.y)*0.2)};
+  const hinge=b=>freeBlk(play,b,[[-d*1.1,0.7]],'hinge');
+  const H=holeX(K,'C'),hA=holeX(K,'A'),hB=holeX(K,'B');let qbk='open',rbR=null;
+  switch(key){
+    case'iz':zone('iz');rbR=rbTrack(play,K,K.tb,hB,{cut:true,name:'Inside zone track'});qbk='fake';break;
+    case'oz':zone('oz');rbR=rbTrack(play,K,K.tb,holeX(K,'edge'),{wide:true,cut:true,name:'Outside zone track'});qbk='fake';break;
+    case'duo':zone('duo');rbR=rbTrack(play,K,K.tb,hA,{cut:true,name:'Duo — downhill'});break;
+    case'power':{downFront();const g=bs[0],e=emol(),k=K.fb;
+      if(opt.gkick&&g&&e){K.used.add(e.id);blk(play,g,e,'kick',{path:pullPath(g,H,d),sh:-d});const lb=psLB();if(k&&lb){K.used.add(lb.id);blk(play,k,lb,'lead',{path:[[H,0.8]],sh:-d})}bs.slice(1).forEach(hinge);rbR=rbTrack(play,K,K.tb,H,{name:'Power — off tackle'});break}
+      if(k&&e){K.used.add(e.id);blk(play,k,e,'kick',{path:[[e.x-d*1.6,0.9]],sh:-d})}
+      if(g){const lb=psLB();if(lb){K.used.add(lb.id);blk(play,g,lb,'wrap',{path:wrapPath(g,H,d),sh:-d})}else if(e&&!K.used.has(e.id)){K.used.add(e.id);blk(play,g,e,'kick',{path:pullPath(g,H,d),sh:-d})}}
+      if(k&&!(e&&blocksOn(play,e.id).some(r=>r.pid===k.id))){const t=pickDef(K,K.LB.concat(K.DB.filter(q=>(q.x-C.x)*d>0)),H+d*1.5,q=>Math.abs(q.y)*0.15);if(t){K.used.add(t.id);blk(play,k,t,'lead',{path:[[H,0.8]],sh:-d})}}
+      bs.slice(1).forEach(hinge);rbR=rbTrack(play,K,K.tb,H,{name:'Power — off tackle'});break}
+    case'counter':{downFront();const g=bs[0],t=bs[1],e=emol();
+      if(g&&e){K.used.add(e.id);blk(play,g,e,'kick',{path:pullPath(g,H,d),sh:-d})}else if(g)freeBlk(play,g,[...pullPath(g,H+d*1.5,d).map(q=>[f(q[0]-g.x),f(q[1]-g.y)]),[f(H+d*2.2-g.x),-1.2]],'kick');
+      if(t){const lb=psLB();if(lb){K.used.add(lb.id);blk(play,t,lb,'wrap',{path:wrapPath(t,H,d).map((q,i)=>i===0?[q[0],q[1]+0.3]:q),sh:-d})}}
+      bs.slice(2).forEach(hinge);if(K.fb){const bm=pickDef(K,K.DL.filter(q=>(q.x-C.x)*d<0),K.fb.x-d*4,null);if(bm){K.used.add(bm.id);blk(play,K.fb,bm,'base',{path:[[K.fb.x-d*2.5,1.4]]})}}
+      rbR=rbTrack(play,K,K.tb,H,{counter:true,name:'Counter'});qbk='rev';break}
+    case'trap':{const tg=manIn(K,C,0.3,5.2)||manIn(K,ps[0]||C,-1,2.5);const g=bs[0];
+      const m=manIn(K,C,-2.4,0.29);if(m&&m!==tg){K.used.add(m.id);blk(play,C,m,'back',{sh:-d})}else freeBlk(play,C,[[-d*1.2,-1.0]],'back');
+      if(tg)K.used.add(tg.id);
+      ps.forEach((b,i)=>{const lb=i===0?bsLB():psLB();if(lb){K.used.add(lb.id);blk(play,b,lb,'climb',{path:[[b.x-d*0.4,b.y-1.5]],sh:-d})}else{const mm=manIn(K,b,-1.9,0.45);if(mm){K.used.add(mm.id);blk(play,b,mm,'down')}}});
+      if(g&&tg)blk(play,g,tg,'trap',{path:[[g.x+d*0.6,g.y+0.5],[tg.x-d*1.6,g.y+0.4]],sh:-d});
+      bs.slice(1).forEach(hinge);rbR=rbTrack(play,K,K.tb,tg?tg.x-d*1.2:hA,{name:'Trap — quick hit'});break}
+    case'iso':{const lbI=psLB();
+      const order=[...ps.slice().reverse(),C,...bs],man=new Map();order.forEach(b=>{const m=manIn(K,b,-1.15,1.15);if(m&&![...man.values()].includes(m))man.set(b,m)});
+      const done=new Set();
+      order.forEach(u=>{if(man.has(u)||done.has(u))return;const nb=order.filter(x=>man.has(x)&&!done.has(x)&&Math.abs(x.x-u.x)<2.8).sort((a,b)=>Math.abs(a.x-u.x)-Math.abs(b.x-u.x))[0];
+        if(nb){const lb=pickDef(K,K.LB.filter(q=>q!==lbI),man.get(nb).x,null);makeDouble(play,K,nb,u,man.get(nb),lb,null,['base','base']);done.add(nb);done.add(u)}else{hinge(u);done.add(u)}});
+      man.forEach((m,b)=>{if(done.has(b))return;K.used.add(m.id);blk(play,b,m,'base',{sh:0})});
+      if(K.fb&&lbI){K.used.add(lbI.id);blk(play,K.fb,lbI,'lead',{path:[[hB,0.8]],sh:-d})}
+      rbR=rbTrack(play,K,K.tb,hB,{name:'Iso — B gap'});break}
+    case'toss':{zone('oz');if(K.fb){const t=pickDef(K,K.DB.concat(K.LB).filter(q=>(q.x-C.x)*d>2),holeX(K,'edge')+d*3,null);if(t){K.used.add(t.id);blk(play,K.fb,t,'lead',{path:[[holeX(K,'edge')+d*1,1.2]],sh:-d})}}
+      tossPath(play,K,K.qb,K.tb,holeX(K,'edge'));qbk=null;break}
+    case'dart':{downFront();const t=bs[1]||bs[0],g=bs[0];if(t){const lb=psLB();if(lb){K.used.add(lb.id);blk(play,t,lb,'wrap',{path:wrapPath(t,hB,d),sh:-d})}}
+      if(g&&g!==t)hinge(g);bs.slice(2).forEach(hinge);rbR=rbTrack(play,K,K.tb,hB,{name:'Dart'});qbk='fake';break}
+  }
+  (K.ol||[]).forEach(p=>{if(!play.routes.some(r=>r.pid===p.id))hinge(p)});
+  if(qbk&&K.qb){const ms=meshPt(play,rbR,K.qb);qbPath(play,K,K.qb,K.qb.y>=4&&qbk==='rev'?'open':qbk,ms)}
+  stalkWRs(play,K);
+  play.concept=RUNC[key].replace(' / Sweep','').replace(' (GT)',' GT')+' '+side;play.protection='';syncTgt(play);
+  return true;
+}
+/* ---------- names for assignments ---------- */
+function olName(play,p){if(!p||p.team!=='O')return p&&p.label;const sl=lineSlots(play);if(sl.C&&sl.C.id===p.id)return'C';
+  for(const s of[-1,1]){const S2=sl[String(s)],P=s<0?'L':'R';if(S2.G.id===p.id)return P+'G';if(S2.T.id===p.id)return P+'T'}return p.label}
+function comboName(play,a,b){const n=[olName(play,a),olName(play,b)].map(x=>x.replace(/^[LR]/,''));const k=n.sort().join('');
+  return k==='CG'?'Ace':k==='GT'?'Deuce':/T/.test(k)&&!/[CG]/.test(k)?'Trey':'Combo'}
+function blockName(play,r){
+  const t=r.tgt&&findIn(play,r.tgt.id),tl=t?dLab(t):'',ty=BT[r.btype]||(r.end==='cut'?'Cut':r.tgt?'Block':'Block');
+  if(t){const pair=blocksOn(play,t.id).filter(q=>q!==r&&q.pid!==r.pid);
+    if(pair.length){const me=findIn(play,r.pid),pp=findIn(play,pair[0].pid);const cr=[r,...pair].find(q=>q.br&&q.br.some(b=>b.tgt));
+      const lb=cr&&cr.br.find(b=>b.tgt),lbp=lb&&findIn(play,lb.tgt.id);
+      return`${cr?comboName(play,me,pp):'Double'} w/ ${olName(play,pp)} on ${tl}${lbp?(cr===r?' → climb to ':' → ')+dLab(lbp):''}`}
+    return`${ty} ${['wrap','lead','climb','stalk'].includes(r.btype)?'→ ':''}${tl}`.replace('Block ','Block on ')}
+  return ty;
+}
+/* ---------- double-team bracket + gap / hole overlay ---------- */
+function dblSVG(play,o){if(o.st.dbr==='off'||o.thumb)return'';let s='';const seen=new Set();
+  play.routes.forEach(r=>{if(!r.tgt||seen.has(r.tgt.id))return;const bl=blocksOn(play,r.tgt.id);if(bl.length<2)return;seen.add(r.tgt.id);
+    const E=bl.map(q=>{const a=routeAbs(play,q);return a&&a[a.length-1]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);if(E.length<2)return;
+    const d=findIn(play,r.tgt.id),R=pR(d,o.st),y=Math.max(E[0][1],E[E.length-1][1])+R*0.55,x0=E[0][0]-R*0.55,x1=E[E.length-1][0]+R*0.55,col=isLight(o.st)?INK:'#f8fafc';
+    s+=`<path d="M${f(x0)} ${f(y-R*0.45)}V${f(y)}H${f(x1)}V${f(y-R*0.45)}" fill="none" stroke="${col}" stroke-width="${f((o.sw||0.3)*0.55)}" stroke-linejoin="round" pointer-events="none"/>`});
+  return s}
+function gapSVG(play,o){const m=o.st.gaps;if(!m||m==='off'||o.thumb)return'';
+  const K=runCtx(play,1);if(!K.C)return'';const L=K.line,ci=L.indexOf(K.C),col=isLight(o.st)?'#2563eb':'#93c5fd',bg=gapBg(o.st),fs=0.78;let s='';
+  const T=(x,t)=>`<text x="${f(x)}" y="0" dy=".36em" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${col}" stroke="${bg}" stroke-width="${f(fs*0.28)}" paint-order="stroke" font-family="${FONT}" pointer-events="none">${t}</text>`;
+  for(const s2 of[-1,1]){const side=[];for(let i=ci;i>=0&&i<L.length;i+=s2)side.push(L[i]);
+    if(m==='gaps'){const lab=['A','B','C','D','E'];for(let i=1;i<=side.length;i++){const a=side[i-1],b=side[i];const x=b?(a.x+b.x)/2:a.x+s2*1.3;if(lab[i-1])s+=T(x,lab[i-1])}}
+    else{side.forEach((p,i)=>{if(i===0&&s2>0)return;const n=i===0?0:s2<0?2*i-1:2*i;if(n<=9)s+=T(p.x,n)});const n=s2<0?2*side.length-1:2*side.length;if(n<=9)s+=T(side[side.length-1].x+s2*1.6,n)}}
+  return s}
+/* ---------- custom formation / defense / front buttons ---------- */
+function formDefaults(team){const src=team==='O'?OFF:team==='D'?DEF:FRONTS;return Object.keys(src).map(n=>({id:'b:'+n,name:n,bi:n}))}
+function getForms(team){const v=lsGet(FORMS_KEY,{});const l=v&&Array.isArray(v[team])?v[team].filter(x=>x&&x.name&&(x.bi&&(team==='O'?OFF:team==='D'?DEF:FRONTS)[x.bi]||Array.isArray(x.pl))):null;return l||formDefaults(team)}
+function setForms(team,list){const v=lsGet(FORMS_KEY,{})||{};if(list)v[team]=list;else delete v[team];lsSet(FORMS_KEY,v)}
+function snapTeam(play,team){const T=team==='O'?'O':'D',s=team==='F'?strongSide(play):1,bx=play.ball;
+  const pl=play.players.filter(p=>p.team===T).map(p=>{const q={l:p.label,x:f((p.x-bx)*s),y:p.y};if(p.shape)q.sh=p.shape;if(p.color&&p.color!==colorFor(T,p.label))q.c=p.color;if(p.tech&&!p.tech.free){q.t=p.tech.t;q.s=p.tech.s*s;if(p.tech.d!=null)q.d=p.tech.d}return q});
+  const it={pl};if(T==='D'&&team!=='F'){const z=play.zones.map(z=>({x:f(z.x-bx),y:z.y,rx:z.rx,ry:z.ry,color:z.color,label:z.label}));if(z.length)it.z=z}if(team==='F')it.mir=1;return it}
+function placeCustom(play,team,it){const T=team==='O'?'O':'D',s=it.mir?strongSide(play):1,bx=play.ball;
+  const gone=new Set(play.players.filter(p=>p.team===T).map(p=>p.id));play.players=play.players.filter(p=>p.team!==T);play.routes=play.routes.filter(r=>!gone.has(r.pid));
+  if(T==='D'&&it.z)play.zones=play.zones.filter(z=>!z.preset);
+  it.pl.forEach(q=>{const p={id:uid(),team:T,label:q.l,color:q.c||colorFor(T,q.l),shape:q.sh||(T==='O'?'circle':'tri'),x:f(clampX(bx+q.x*s)),y:q.y};if(q.t)p.tech={t:q.t,s:(q.s||1)*s>0?1:-1,...(q.d!=null?{d:q.d}:{})};play.players.push(p)});
+  (it.z||[]).forEach(z=>play.zones.push({id:uid(),x:f(clamp(bx+z.x*s,z.rx*0.6,YW-z.rx*0.6)),y:z.y,rx:z.rx,ry:z.ry,color:z.color,label:z.label,preset:true}));
+  if(T==='O')play.formation=it.name;else play.defense=it.name;anchorDL(play);
+}
+function applyForm(team,id){const it=getForms(team).find(x=>x.id===id);if(!it)return;
+  if(it.pl)placeCustom(S.play,team,it);else if(team==='F')placeFront(S.play,it.bi);else placeFormation(S.play,team,it.bi);
+  if(it.pl||it.name!==it.bi){if(team==='O')S.play.formation=it.name;else S.play.defense=it.name}
+  syncTgt(S.play);S.ui.sel=null;S.ui.draft=null;commit();renderCtx();render();renderTree();toast(`${it.name} loaded`);closeIfMobile()}
+function formBtn(team,it){const z=team==='D'&&(it.z||(it.bi&&DEF[it.bi]&&DEF[it.bi].z))?' <span class="muted">+ zones</span>':'';
+  if(it.bi&&!it.pl&&it.name===it.bi)return team==='F'?`<button class="btn" data-act="front" data-name="${esc(it.bi)}">${esc(it.name)}</button>`:`<button class="btn" data-act="form" data-team="${team}" data-name="${esc(it.bi)}">${esc(it.name)}${z}</button>`;
+  return`<button class="btn" data-act="formI" data-team="${team}" data-id="${esc(it.id)}">${esc(it.name)}${it.pl?' <span class="muted">✎</span>':''}${z}</button>`}
+function renderForms(){[['O','#offList'],['D','#defList'],['F','#frontList']].forEach(([t,sel])=>{const el=$(sel);if(!el)return;const L=getForms(t),ed=S.ui.fedit===t;
+  el.classList.toggle('fedit',ed);
+  el.innerHTML=ed?L.map((it,i)=>`<div class="frm">${formBtn(t,it)}<button class="btn icon" data-act="fsave" data-team="${t}" data-id="${esc(it.id)}" title="Save what's on the field over this button">⤓</button><button class="btn icon" data-act="fren" data-team="${t}" data-id="${esc(it.id)}" title="Rename">✎</button><button class="btn icon" data-act="fmove" data-team="${t}" data-id="${esc(it.id)}" data-dir="-1" title="Move up" ${i?'':'disabled'}>↑</button><button class="btn icon" data-act="fmove" data-team="${t}" data-id="${esc(it.id)}" data-dir="1" title="Move down" ${i<L.length-1?'':'disabled'}>↓</button><button class="btn icon danger" data-act="fdel" data-team="${t}" data-id="${esc(it.id)}" title="Delete button">✕</button></div>`).join('')+
+    `<div class="row frm2"><button class="btn primary" data-act="fnew" data-team="${t}">+ Save field as new button</button><button class="btn" data-act="freset" data-team="${t}">Reset to defaults</button><button class="btn" data-act="fedit" data-team="${t}">Done</button></div>`
+    :L.map(it=>formBtn(t,it)).join('');
+  const eb=$(`[data-act="fedit"][data-team="${t}"].fe`);if(eb)eb.classList.toggle('on',ed)})}
+/* ---------- default sample run plays ---------- */
+function powerPlay(){const p=blankPlay();p.name='Power Right';p.category='Run';placeFormation(p,'O','I-Form');placeFront(p,'4-3 Over');p.personnel='(21)';
+  applyRun(p,'power',1,{gkick:true});p.notes='Guard and tackle double the 3-technique; the guard climbs to the backside backer. Y blocks down on the 5. The backside guard pulls and kicks out the end man on the line. The fullback leads through the C gap on the Mike. Tailback presses the hole and gets north.';return p}
+function izPlay(){const p=blankPlay();p.name='Inside Zone Right';p.category='Run';placeFormation(p,'O','Shotgun 2x2');const rb=p.players.find(q=>q.label==='RB');if(rb)rb.x=f(p.ball-2.5);placeFormation(p,'D','4-2-5');p.personnel='(11)';
+  applyRun(p,'iz',1);p.notes='Covered: zone the man in your playside gap. Uncovered: work with the covered teammate and climb to the backer. RB aims at the play-side guard\u2019s outside hip, reads the first down lineman past the center: bang, bend, or bounce. QB carries out the boot fake.';return p}
+function seedRun(){if(lsGet(RUN_SEED,false))return;const b=getBook(),add=[];if(!b.some(q=>q.name==='Power Right'))add.push(powerPlay());if(!b.some(q=>q.name==='Inside Zone Right'))add.push(izPlay());if(add.length)setBook([...b,...add]);lsSet(RUN_SEED,true)}
+function placeRunBox(){const box=$('#runBox'),sec=$('section.tab[data-tab="routes"]');if(!box||!sec)return;const run=S.play&&S.play.category==='Run';
+  if(run){if(sec.firstElementChild!==box)sec.prepend(box)}else{const after=$('#conceptList');if(after&&box.previousElementSibling!==after)after.after(box)}
+  $$('#runDirSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.dir===(S.play.rdir||1)))}
+/* ---------- toolbar rows for blocks / backfield ---------- */
+const isBlockR=r=>r&&(r.style==='block'||!!r.tgt||!!r.btype);
+function defChoices(play,from,max){return play.players.filter(q=>q.team==='D').map(q=>({q,d:Math.hypot(q.x-from[0],q.y-from[1])})).sort((a,b)=>a.d-b.d).slice(0,max||8).map(x=>x.q)}
+function ftbBlock(r){
+  const row=S.ui.frow,pl=S.play,p=findIn(pl,r.pid),t=r.tgt&&findIn(pl,r.tgt.id),en=r.end||'t';
+  const B=(k,ic,tt)=>`<button data-fa="row" data-row="${k}" class="${row===k?'on':''}" title="${tt}">${ic}<i>${tt}</i></button>`;
+  let h=`<div class="frow">`+B('btype',FICON.block,BT[r.btype]||'Type')+B('tgt',FICON.tgt,t?'On '+esc(dLab(t)):'Target')+(t?B('dbl',FICON.dbl,'Double')+B('combo',FICON.combo,'Combo'):'')+B('end',endIcon(en),'End')+B('color',`<span class="fdot ${r.color?'':'auto'}" style="${r.color?'background:'+esc(r.color):''}"></span>`,'Color')+
+    `<button data-fa="tlabel" title="Add a label at the block"><span class="ficon">${FICON.label}</span><i>Label</i></button><button data-fa="del" class="danger" title="Delete block">${ICON.trash}<i>Delete</i></button></div>`;
+  const opt=(fa,v,on,lab,x)=>`<button data-fa="${fa}" data-v="${v}" class="${on?'on':''}"${x||''}>${lab}</button>`;
+  if(row==='btype')h+=`<div class="frow2">${BT_ORDER.map(k=>opt('btype',k,r.btype===k,BT[k])).join('')}</div>`;
+  else if(row==='tgt'){const from=routeAbs(pl,r);const E=from?from[from.length-1]:[p.x,p.y-2];
+    h+=`<div class="frow2">${t?`<span class="fnote">Shoulder</span>${opt('bsh',-1,r.tgt.sh===-1,'◀ Left')}${opt('bsh',0,(r.tgt.sh||0)===0,'Head-up')}${opt('bsh',1,r.tgt.sh===1,'Right ▶')}`:''}</div><div class="frow2"><span class="fnote">Block on</span>${defChoices(pl,E,8).map(q=>opt('btgt',q.id,t&&t.id===q.id,esc(dLab(q)))).join('')}${t?opt('bfree','',false,'Free (spot)'):''}</div>`}
+  else if(row==='dbl'&&t){const others=pl.players.filter(q=>q.team==='O'&&q.id!==r.pid&&q.label!=='QB'&&Math.abs(q.x-p.x)<5&&Math.abs(q.y-p.y)<5).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x)).slice(0,4);
+    h+=`<div class="frow2"><span class="fnote">Double ${esc(dLab(t))} with</span>${others.map(q=>opt('bdbl',q.id,blocksOn(pl,t.id).some(x=>x.pid===q.id),esc(olName(pl,q)))).join('')}</div>`}
+  else if(row==='combo'&&t){const pair=blocksOn(pl,t.id).filter(x=>x.pid!==r.pid);const lbs=pl.players.filter(q=>q.team==='D'&&q.y<t.y-1.5&&Math.abs(q.x-t.x)<9).sort((a,b)=>Math.abs(a.x-t.x)-Math.abs(b.x-t.x)).slice(0,5);
+    const cr=[r,...pair].find(x=>x.br&&x.br.some(b=>b.tgt)),cl=cr&&cr.br.find(b=>b.tgt);
+    if(!pair.length)h+=`<div class="frow2"><div class="fnote">Combo = a double team plus a climb. Pick a partner in <b>Double</b> first, or tap a backer here and the nearest lineman joins the double.</div></div>`;
+    h+=`<div class="frow2"><span class="fnote">Climb to</span>${lbs.map(q=>opt('bclimb',q.id,cl&&cl.tgt.id===q.id,esc(dLab(q)))).join('')}${cl?opt('bnoclimb','',false,'No climb'):''}</div>`;
+    if(pair.length){const ids=[r.pid,...pair.map(x=>x.pid)];h+=`<div class="frow2"><span class="fnote">Who climbs</span>${ids.map(id=>opt('bclimber',id,cr&&cr.pid===id,esc(olName(pl,findIn(pl,id))))).join('')}${opt('bcstyle',S.settings.climb==='solid'?'dash':'solid',false,S.settings.climb==='solid'?'Dashed climb':'Solid climb')}</div>`}}
+  else if(row==='end')h+=`<div class="frow2">${[['t','T block'],['cut','Cut'],['arrow','Arrow'],['none','None']].map(([k,n])=>opt('rend',k,en===k,endIcon(k)+n)).join('')}</div>`;
+  else if(row==='color')h+=`<div class="frow2"><button class="sw auto ${!r.color?'on':''}" style="background:conic-gradient(#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7,#ef4444)" data-fa="rcolor" data-c="" title="Match player"></button>${PAL.map(c=>`<button class="sw ${r.color===c?'on':''}" style="background:${c}" data-fa="rcolor" data-c="${c}" aria-label="color ${c}"></button>`).join('')}</div>`;
+  return h;
+}
+function ftbPlayer(p){
+  let h=ftbPlayer3(p);const pl=S.play,row=S.ui.frow;
+  if(p.team!=='O')return h;
+  const back=['QB','RB','TB','HB','F','FB'].includes(p.label),btn=back?`<button data-fa="row" data-row="runp" class="${row==='runp'?'on':''}" title="Run path">${FICON.run}<i>Run</i></button>`:'',
+    bb=p.label!=='QB'&&(pl.category==='Run'||OL.has(p.label)||['Y','TE','RB','TB','HB','F','FB'].includes(p.label))?`<button data-fa="row" data-row="blk" class="${row==='blk'?'on':''}" title="Block a defender">${FICON.block}<i>Block</i></button>`:'';
+  const ins=pl.category==='Run'?btn+bb:bb+btn;
+  if(pl.category==='Run'){h=h.replace(/(<input class="flbl"[^>]*>)/,'$1'+ins)}else h=h.replace('<button data-fa="del"',ins+'<button data-fa="del"');
+  const opt=(fa,v,lab,on)=>`<button data-fa="${fa}" data-v="${v}" class="${on?'on':''}">${lab}</button>`;
+  if(row==='blk'){const ds=defChoices(pl,[p.x,p.y-2],9);
+    h+=`<div class="frow2"><span class="fnote">Block on</span>${ds.map(q=>opt('pblk',q.id,esc(dLab(q)),blocksOn(pl,q.id).some(r=>r.pid===p.id))).join('')}</div><div class="frow2"><span class="fnote">Or a spot</span>${opt('pfree','zone','Zone step')}${opt('pfree','base','Base')}${opt('pfree','down','Down')}${opt('pfree','hinge','Hinge')}${opt('pfree','cut','Cut')}${opt('pfree','pull','Pull')}</div>`}
+  if(row==='runp'){const L=(k,n)=>opt('prun',k,n);const d=pl.rdir||1;
+    h+=`<div class="frow2"><span class="fnote">Side</span>${opt('rdir',-1,'◀ Left',d<0)}${opt('rdir',1,'Right ▶',d>0)}</div><div class="frow2">${p.label==='QB'?L('open','Open & hand off')+L('rev','Reverse pivot')+L('fake','Boot fake')+L('toss','Toss'):L('zone','Zone track + cutback')+L('down','Downhill')+L('counter','Counter step')+L('wide','Wide / toss')+(['F','FB'].includes(p.label)?L('lead','Lead / iso')+L('kick','Kick-out'):'')}</div>`}
+  return h;
+}
+function ftbRoute(r,bi){if(bi==null&&isBlockR(r))return ftbBlock(r);return ftbRoute3(r,bi)}
+function retarget(pl,r,d){r.tgt={id:d.id,sh:nearSh(findIn(pl,r.pid)||d,d)};r.style='block';if(!r.pts.length){const p=findIn(pl,r.pid);r.pts=[[f(d.x-p.x),f(d.y-p.y)]]}doubleFix(pl,d.id)}
+function ftbAct(a,b,o,tg){const x=ftbAct4(a,b,o);if(x!=='no')return x;return ftbAct3(a,b,o,tg)}
+function ftbAct4(a,b,o){
+  const pl=S.play,v=b.dataset.v;
+  switch(a){
+    case'btype':{o.btype=v;const p=findIn(pl,o.pid);if(!p)break;const d=pl.rdir||1;if(['pull','kick','wrap','trap'].includes(v)&&o.br)delete o.br;
+      if(v==='cut')o.end='cut';else if(o.end==='cut')delete o.end;
+      if(o.tgt){const t=findIn(pl,o.tgt.id);if(!t)break;const inside=Math.sign(pl.ball-t.x)||-d;
+        if(v==='base')o.tgt.sh=0;else if(v==='down')o.tgt.sh=nearSh(p,t);else if(v==='reach')o.tgt.sh=t.x>=p.x?1:-1;else if(v==='kick'||v==='trap'||v==='lead'||v==='wrap')o.tgt.sh=inside;
+        const sd=Math.sign(t.x-p.x)||d;
+        if(v==='pull'||v==='kick')o.pts=[...pullPath(p,t.x,sd).map(q=>[f(q[0]-p.x),f(q[1]-p.y)]),[f(t.x-p.x),f(t.y-p.y)]];
+        else if(v==='wrap')o.pts=[...wrapPath(p,t.x-sd*0.5,sd).map(q=>[f(q[0]-p.x),f(q[1]-p.y)]),[f(t.x-p.x),f(t.y-p.y)]];
+        else if(v==='trap')o.pts=[[f(sd*0.6),0.5],[f(t.x-sd*1.6-p.x),0.4],[f(t.x-p.x),f(t.y-p.y)]];
+        else if(['base','down','reach','stalk','back','cut','lead'].includes(v)&&o.pts.length>1)o.pts=[o.pts[o.pts.length-1]];
+        doubleFix(pl,t.id)}
+      else{const fr={base:[[0,-1.4]],down:[[f(Math.sign(pl.ball-p.x||1)*1.2),-1.2]],reach:[[f(-Math.sign(pl.ball-p.x||1)*1.3),-1.0]],zone:[[f(d*1.3),-1.1]],cut:[[f(d*1.2),-1.0]],hinge:[[f(-d*1.1),0.7]],back:[[f(-d*1.2),-1.0]],pull:[[f(d*0.7),1.1],[f(d*4),1.1],[f(d*5),-1.2]],trap:[[f(d*0.6),0.5],[f(d*3.6),0.4],[f(d*4.6),-0.6]],kick:[[f(d*0.7),1.1],[f(d*4.6),1.1],[f(d*6),-0.6]],wrap:[[f(d*0.7),1.1],[f(d*4),1.1],[f(d*4.6),-0.4],[f(d*4.6),-4]],lead:[[f(d*2),-1],[f(d*2.3),-4]],stalk:[[0,-2.5]]}[v];if(fr)o.pts=fr}
+      o.style='block';o.curved=false;break}
+    case'bsh':o.tgt.sh=+v;break;
+    case'btgt':{const d=findIn(pl,v);if(d)retarget(pl,o,d);break}
+    case'bfree':{const t=o.tgt&&o.tgt.id;delete o.tgt;if(t)doubleFix(pl,t);break}
+    case'bdbl':{const q=findIn(pl,v),t=o.tgt&&findIn(pl,o.tgt.id);if(!q||!t)break;const ex=pl.routes.find(r=>r.pid===q.id&&r.tgt&&r.tgt.id===t.id);
+      if(ex){pl.routes=pl.routes.filter(r=>r!==ex);doubleFix(pl,t.id);break}
+      clearRoutesOf(pl,q);const r=blk(pl,q,t,o.btype&&o.btype!=='climb'?o.btype:'base',{keep:true});doubleFix(pl,t.id);toast(`Double team on ${dLab(t)}: ${olName(pl,findIn(pl,o.pid))} + ${olName(pl,q)}`);break}
+    case'bclimb':{const lb=findIn(pl,v),t=o.tgt&&findIn(pl,o.tgt.id);if(!lb||!t)break;let pair=blocksOn(pl,t.id).filter(x=>x.pid!==o.pid);
+      if(!pair.length){const me=findIn(pl,o.pid),q=pl.players.filter(x=>x.team==='O'&&x.id!==o.pid&&x.label!=='QB'&&OL.has(x.label)===OL.has(me.label)&&Math.abs(x.y-me.y)<1.5&&Math.abs(x.x-me.x)<3.5).sort((a,b)=>Math.abs(a.x-t.x)-Math.abs(b.x-t.x))[0];
+        if(!q){toast('No teammate close enough for a combo');return'skip'}clearRoutesOf(pl,q);pair=[blk(pl,q,t,o.btype&&o.btype!=='climb'?o.btype:'base',{keep:true})];doubleFix(pl,t.id)}
+      const all=[o,...pair];let cr=all.find(x=>x.br&&x.br.some(b=>b.tgt));
+      if(!cr)cr=all.map(x=>({x,p:findIn(pl,x.pid)})).sort((A,B)=>Math.abs(A.p.x-lb.x)-Math.abs(B.p.x-lb.x))[0].x;
+      all.forEach(x=>{if(x!==cr&&x.br)x.br=x.br.filter(b=>!b.tgt);if(x.br&&!x.br.length)delete x.br});
+      cr.br=(cr.br||[]).filter(b=>!b.tgt);const a=routeAbs(pl,cr),O=a[a.length-1];cr.br.push({at:a.length-1,pts:[[f(lb.x-O[0]),f(lb.y-O[1])]],style:S.settings.climb==='solid'?'route':'option',end:'t',tgt:{id:lb.id,sh:0}});
+      toast(`${comboName(pl,findIn(pl,all[0].pid),findIn(pl,all[1].pid))} combo → ${dLab(lb)}`);break}
+    case'bnoclimb':{const t=o.tgt&&o.tgt.id;blocksOn(pl,t).forEach(x=>{if(x.br){x.br=x.br.filter(b=>!b.tgt);if(!x.br.length)delete x.br}});break}
+    case'bclimber':{const t=o.tgt&&o.tgt.id,all=blocksOn(pl,t),cr=all.find(x=>x.br&&x.br.some(b=>b.tgt)),to=all.find(x=>x.pid===v);if(!cr||!to||cr===to)break;
+      const cb=cr.br.find(b=>b.tgt);cr.br=cr.br.filter(b=>b!==cb);if(!cr.br.length)delete cr.br;const a=routeAbs(pl,to),O=a[a.length-1],lb=findIn(pl,cb.tgt.id);
+      to.br=(to.br||[]).concat([{...cb,at:a.length-1,pts:[[f(lb.x-O[0]),f(lb.y-O[1])]]}]);break}
+    case'bcstyle':{S.settings.climb=v;saveSettings();pl.routes.forEach(x=>(x.br||[]).forEach(b=>{if(b.tgt&&b.end==='t')b.style=v==='solid'?'route':'option'}));syncSettingsUI();break}
+    case'pblk':{const d=findIn(pl,v);if(!d)break;const ex=pl.routes.find(r=>r.pid===o.id&&r.tgt&&r.tgt.id===d.id);if(ex){pl.routes=pl.routes.filter(r=>r!==ex);doubleFix(pl,d.id);break}
+      clearRoutesOf(pl,o);const r=blk(pl,o,d,'base',{keep:true});doubleFix(pl,d.id);S.ui.sel={k:'route',id:r.id};S.ui.frow=null;break}
+    case'pfree':{clearRoutesOf(pl,o);const r=freeBlk(pl,o,[[0,-1.4]],v);ftbAct4('btype',{dataset:{v}},r);S.ui.sel={k:'route',id:r.id};S.ui.frow=null;break}
+    case'rdir':pl.rdir=+v;placeRunBox();break;
+    case'prun':{const d=pl.rdir||1,K=runCtx(pl,d);if(!K.C){toast('Load an offense first');return'skip'}
+      if(o.label==='QB'){if(v==='toss'){const rb=K.tb;if(rb)tossPath(pl,K,o,rb,holeX(K,'edge'))}else{const rbr=K.tb&&pl.routes.find(r=>r.pid===K.tb.id);qbPath(pl,K,o,v,meshPt(pl,rbr,o))}}
+      else if(v==='lead'||v==='kick'){const t=v==='kick'?pickDef(K,K.D.filter(q=>q.y>=-3.2&&(q.x-K.C.x)*d>3),holeX(K,'edge'),null):pickDef(K,K.LB,holeX(K,'B'),q=>(q.x-K.C.x)*d<-1?3:0);
+        if(t)blk(pl,o,t,v,{path:[[v==='kick'?t.x-d*1.6:holeX(K,'B'),0.8]],sh:Math.sign(pl.ball-t.x)||-d});else toast('No defender to '+v)}
+      else rbTrack(pl,K,o,v==='wide'?holeX(K,'edge'):v==='down'?holeX(K,'A'):holeX(K,'B'),{cut:v==='zone'||v==='wide',wide:v==='wide',counter:v==='counter',name:{zone:'Zone track',down:'Downhill',counter:'Counter',wide:'Wide'}[v]});
+      S.ui.frow=null;break}
+    default:return'no';
+  }
+  return'ok';
+}
+/* ---------- iPhone: fit the whole play width on a narrow screen ---------- */
+function playXRange(play){let a=1e9,b=-1e9;const add=x=>{if(x<a)a=x;if(x>b)b=x};
+  (play.players||[]).forEach(p=>{const w=p.sub?Math.max(...String(p.sub).split('\n').map(l=>l.length))*0.35:0;add(p.x-1.2-w);add(p.x+1.2+w)});
+  try{allRoutePts(play).forEach(L=>L.forEach(q=>add(q[0])))}catch(_){}
+  (play.texts||[]).forEach(t=>{try{const P=textPos(play,t),w=Math.max(...String(t.text||'').split('\n').map(l=>l.length))*(t.size||1.2)*0.32;add(P[0]-w);add(P[0]+w)}catch(_){}});
+  return a<b?[a,b]:null}
+/* ================= end phase 4 ================= */
+/* helpers used by patched core functions */
+function cutZig(p,k){const L=cumLen(p),T=L[L.length-1],len=Math.min(1.7*k,T*0.6),st=T-len;if(st<=0.05)return p;const r=pointAt(p,L,st),out=[...p.slice(0,r.i+1),r.p];
+  const a=r.p,e=p[p.length-1],ux=(e[0]-a[0])/(Math.hypot(e[0]-a[0],e[1]-a[1])||1),uy=(e[1]-a[1])/(Math.hypot(e[0]-a[0],e[1]-a[1])||1),A=0.42*k,n=4;
+  for(let i=1;i<=n;i++){const t=len*i/n,o=i===n?0:(i%2?A:-A);out.push([a[0]+ux*t-uy*o,a[1]+uy*t+ux*o])}return out}
+function runDraftStyle(p){const d=S.ui.draft;if(!d||!p||p.team!=='O')return;if(OL.has(p.label)||(S.play.category==='Run'&&!['QB','RB','TB','HB'].includes(p.label))){d.style='block';d.curved=false}}
+function rhPath(d){let P=d.path.filter(q=>Math.hypot(q[0]-d.w0[0],q[1]-d.w0[1])>0.9);if(d.back){const p=findP(d.id);if(p){let i=0;while(i<P.length&&Math.abs(P[i][0]-p.x)<1.0&&P[i][1]>p.y-0.6)i++;P=P.slice(i)}}return P}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='dmapIn'){S.settings.dmap=e.target.value;saveSettings();render();renderAssign(true)}});
+function playRegion(st,play){const R=playRegion0(st,play);if(!st.crop||!play)return R;const xr=playXRange(play);if(!xr)return R;
+  let x0=Math.max(R.x0,xr[0]-2.5),x1=Math.min(R.x1,xr[1]+2.5);if(x1-x0<34){const c=(x0+x1)/2;x0=Math.max(-1,c-17);x1=Math.min(YW+1,x0+34);x0=x1-34}
+  const dy=deepestY(play);let y0=Math.min(-8,Math.floor(dy-2.5));let y1=Math.max(4,...play.players.map(p=>p.y+2.5));return{x0,x1,y0,y1:Math.min(R.y1,y1)}}
+function measureSVG(play,o){const s=o.sel||{};if(s.k==='route'&&s.b==null){const r=play.routes.find(q=>q.id===s.id);if(r&&isBlockR(r))return''}if(o.draft&&o.draft.style==='block')return'';return measureSVG0(play,o)}
+
 
 function ftbText(t){
   const row=S.ui.frow,bold=t.b!==false,serif=t.f==='serif';
@@ -2077,7 +2495,7 @@ function ftbText(t){
 
 
 boot();
-window.PD={jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
