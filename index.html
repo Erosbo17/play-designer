@@ -288,7 +288,7 @@ body.fs-dark #stage{background:#24272d}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>window.PD_VERSION='v7-2026-12-05-fast-load-share';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v8-2026-12-05-short-link';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -426,7 +426,7 @@ body.fs-dark #stage{background:#24272d}
           <h3>Share &amp; open anywhere</h3>
           <div class="row"><button class="btn primary" data-act="share">Share…</button></div>
           <ul class="muted howto" style="padding-left:18px;margin:8px 0 0">
-            <li>The app lives at <a href="https://erosbo17.github.io/play-designer/" target="_blank" rel="noopener"><b>erosbo17.github.io/play-designer</b></a>. It opens in any browser, works offline after the first visit, and your plays stay on that device.</li>
+            <li>The app lives at <a href="https://erosbo17.github.io/" target="_blank" rel="noopener"><b>erosbo17.github.io</b></a> (the old /play-designer link still works). It opens in any browser, works offline after the first visit, and your plays stay on that device.</li>
             <li><b>iPhone / iPad:</b> open the link in Safari → Share button → <b>Add to Home Screen</b>.</li>
             <li><b>Mac:</b> Safari → File → <b>Add to Dock</b> (or Chrome → ⋮ → Cast, save and share → <b>Install page as app</b>).</li>
             <li><b>Windows PC:</b> Chrome or Edge → the install icon at the right end of the address bar (or ⋮ → Cast, save and share → Install).</li>
@@ -2832,8 +2832,8 @@ function renameTitle(){const cat=S.play.category,k=tKey(cat);
   $('#rtReset').onclick=()=>{setCatTitle(cat,'');$('#rtIn').value=DEF_TITLES[k]};
   i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#rtSave').click()})}
 /* ---------- sharing ---------- */
-const APP_URL='https://erosbo17.github.io/play-designer/';
-function appBase(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:APP_URL}
+const APP_URL='https://erosbo17.github.io/';
+function appBase(){return /^https?:$/.test(location.protocol)&&!/(^|\.)github\.io$/.test(location.hostname)?location.origin+location.pathname:APP_URL}
 const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
   dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
 async function packJSON(o){const u=new TextEncoder().encode(JSON.stringify(o));
@@ -2854,7 +2854,7 @@ function shareDlg(){const n=getBook().length;
   <div class="shg"><button class="btn" id="shPlay">Share this play</button><span class="muted">Opens straight into “${esc(S.play.name||'this play')}”. They tap Save to keep their own copy.</span></div>
   <div class="shg"><button class="btn" id="shBook">Share playbook link</button><span class="muted">All ${n} plays in one link; they choose to add them.</span></div>
   <div class="shg"><button class="btn" id="shFile">Send playbook file</button><span class="muted">A .json file for email or AirDrop; open the app → Playbook → Import.</span></div>
-  <div class="shg"><img src="${APP_URL}qr.png" alt="QR code for the app" width="120" height="122" style="border-radius:8px;background:#fff" onerror="this.parentNode.hidden=true"><span class="muted">In person: they point their phone camera at this code to open the app.</span></div>
+  <div class="shg"><img src="${APP_URL}qr.png" alt="QR code for the app" width="120" height="134" style="border-radius:8px;background:#fff" onerror="this.parentNode.hidden=true"><span class="muted">In person: they point their phone camera at this code to open the app.</span></div>
   <div class="field" style="display:block"><label>Link</label><input type="text" id="shLink" readonly placeholder="Tap a button above"></div><p class="muted" id="shNote"></p>`);
   const show=(url,r,what)=>{$('#shLink').value=url;$('#shNote').textContent=r==='shared'?'Shared.':r==='copied'?`${what} link copied, paste it in a text or email.`:r==='cancel'?'':'Press and hold the link to copy it.';if(r==='copied')toast('Link copied')};
   $('#shLink').onclick=e=>{e.target.select()};
@@ -2865,7 +2865,7 @@ function shareDlg(){const n=getBook().length;
     let f=null;try{f=new File([blob],nm,{type:'application/json'})}catch(_){}
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Playbook'});$('#shNote').textContent='Sent.';return}catch(e){if(e&&e.name==='AbortError')return}}
     download(blob,nm);$('#shNote').textContent='Saved '+nm+'. Send it, then on their device: Playbook → Import.'}}
-function APP_URL_SHORT(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+location.pathname:APP_URL}
+function APP_URL_SHORT(){return APP_URL}
 async function handleShareHash(){const h=location.hash||'';const m=h.match(/^#(play|book)=(.+)$/);if(!m)return false;
   const clear=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
   let data;try{data=await unpackJSON(decodeURIComponent(m[2]))}catch(e){clear();toast(e.message==='old browser'?'Update your browser to open shared plays':'That share link is incomplete or broken');return false}
@@ -2880,7 +2880,7 @@ window.addEventListener('hashchange',()=>{handleShareHash()});
 function PDupdBar(){if($('#updBar'))return;const d=document.createElement('button');d.id='updBar';d.type='button';d.innerHTML='<b>Updated</b> · tap to reload';d.onclick=()=>{if(S.dirty)persist();location.reload()};document.body.appendChild(d)}
 window.PDupdBar=PDupdBar;
 /* backup single-file copies point people at the live link */
-function fileBanner(){if(location.protocol!=='file:')return;setTimeout(()=>toast('Backup copy · the live app is erosbo17.github.io/play-designer (More → Share & open anywhere)'),1200)}
+function fileBanner(){if(location.protocol!=='file:')return;setTimeout(()=>toast('Backup copy · the live app is erosbo17.github.io (More → Share & open anywhere)'),1200)}
 
 boot();
 window.PD={getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};

@@ -1,8 +1,12 @@
 // Football Play Designer service worker.
 // Pages: network-first (fresh every time you're online, cached copy if offline or the network is slow).
 // Other files: served from cache and refreshed in the background.
-const VERSION = 'v7-2026-12-05-fast-load-share';
-const CACHE = 'play-designer-' + VERSION;
+const VERSION = 'v8-2026-12-05-short-link';
+const PREFIX = 'play-designer-';
+const CACHE = PREFIX + VERSION;
+const BASE = new URL('./', self.location).pathname;
+// only answer for files that sit directly in this folder (the root app must not grab /play-designer/ and vice versa)
+const mine = u => u.origin === self.location.origin && u.pathname.startsWith(BASE) && !u.pathname.slice(BASE.length).includes('/');
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './qr.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(new Request(a, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
@@ -10,11 +14,11 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('play-designer-') && k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
     const cl = await self.clients.matchAll({ type: 'window' });
     // Pages from the old cache-first versions (v1-v6) can't show the update notice, so reload them once into this version.
-    const fromOld = keys.some(k => /^play-designer-v[1-6]-/.test(k));
+    const fromOld = PREFIX === 'play-designer-' && keys.some(k => /^play-designer-v[1-6]-/.test(k));
     cl.forEach(c => { if (fromOld && c.navigate) c.navigate(c.url).catch(() => c.postMessage({ type: 'pd-updated', version: VERSION })); else c.postMessage({ type: 'pd-updated', version: VERSION }); });
   })());
 });
@@ -22,7 +26,7 @@ self.addEventListener('message', e => { if (e.data === 'version' && e.source) e.
 const isPage = req => req.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(req.url).pathname);
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (req.method !== 'GET' || !mine(new URL(req.url))) return;
   if (isPage(req)) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
