@@ -271,12 +271,24 @@ body.fs-dark #stage{background:#24272d}
 .bwr.add{grid-template-columns:1fr}
 #svg.t-block{cursor:pointer}
 @media (max-width:430px){#tools .tool{flex:1 0 36px;min-width:36px;font-size:9.5px;padding:2px 0;letter-spacing:-.1px}#tools{gap:1px}}
+#phRight{cursor:pointer;border-radius:6px;padding:2px 6px;margin:-2px -6px}
+#phRight:hover{background:rgba(59,130,246,.12)}
+.shg{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:10px;align-items:center;margin:8px 0}
+.shg .muted{font-size:12.5px}
+@media (max-width:520px){.shg{grid-template-columns:1fr;gap:3px;margin:10px 0}}
+#shLink{width:100%;font-size:12px}
+#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;background:#14532d;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
+.howto li{margin:4px 0}
+.howto code{font-size:12px;user-select:all;-webkit-user-select:all}
+#pageHead .ph-r{display:block;flex:none}
+@media (max-width:600px){#pageHead .ph-r{font-size:9.5px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}}
+@media (max-width:430px){header .brand{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
+<script>window.PD_VERSION='v7-2026-12-05-fast-load-share';if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){var pdHad=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='pd-updated'&&d.version!==window.PD_VERSION&&window.PDupdBar)window.PDupdBar()});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){var chk=function(){reg.update().catch(function(){})};document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('online',chk);setInterval(chk,20*60*1000)}).catch(function(e){console.warn('SW registration failed',e)})})}</script>
 </head>
 <body>
 <div id="app">
@@ -291,6 +303,7 @@ body.fs-dark #stage{background:#24272d}
     <button class="btn icon" data-act="redo" id="bRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <button class="btn hide-m" data-act="png" title="Export PNG"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>PNG</button>
     <button class="btn hide-m" data-act="printDlg" title="Print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>Print</button>
+    <button class="btn icon" data-act="share" id="bShare" title="Share the app, this play or your playbook" aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     <button class="btn primary" data-act="save" id="bSave" title="Save to playbook (Ctrl+S)">Save</button>
   </header>
   <main>
@@ -309,7 +322,7 @@ body.fs-dark #stage{background:#24272d}
       <button class="tool mob" data-act="panel" data-tab="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
     </nav>
     <div id="center">
-    <div id="pageHead" data-act="sheetOpen" title="Edit formation, concept, protection and assignments"><div class="ph-l"><div class="ph-name" id="phName"></div><div class="ph-meta" id="phMeta"></div></div><div class="ph-r" id="phRight"></div></div>
+    <div id="pageHead" data-act="sheetOpen" title="Edit formation, concept, protection and assignments"><div class="ph-l"><div class="ph-name" id="phName"></div><div class="ph-meta" id="phMeta"></div></div><div class="ph-r" id="phRight" data-act="renameTitle" role="button" tabindex="0" title="Tap to rename this title"></div></div>
     <div id="work">
     <div id="ctx" role="toolbar" aria-label="Player, route and tool options"></div>
     <div id="stage">
@@ -401,10 +414,25 @@ body.fs-dark #stage{background:#24272d}
           <div class="chips wrap" id="bookCats" style="margin:8px 0"></div>
           <div id="bookList"></div>
           <h3>Backup &amp; share</h3>
-          <div class="row"><button class="btn" data-act="exportJSON">Export playbook (.json)</button><button class="btn" data-act="importJSON">Import…</button></div>
+          <div class="row"><button class="btn" data-act="exportJSON">Export playbook (.json)</button><button class="btn" data-act="importJSON">Import…</button><button class="btn" data-act="share">Share…</button></div>
           <input type="file" id="fileIn" accept="application/json,.json" hidden>
         </section>
         <section class="tab" data-tab="more">
+          <h3>Sheet titles</h3>
+          <div class="field" style="display:block"><label>Program / team name (optional)</label><input type="text" id="progIn" placeholder="Leave blank, or e.g. Eagles Football" autocomplete="off" spellcheck="false"></div>
+          <div id="titleList"></div>
+          <p class="muted" id="titlePrev"></p>
+          <div class="row"><button class="btn" data-act="titlesReset">Reset titles to defaults</button></div>
+          <h3>Share &amp; open anywhere</h3>
+          <div class="row"><button class="btn primary" data-act="share">Share…</button></div>
+          <ul class="muted howto" style="padding-left:18px;margin:8px 0 0">
+            <li>The app lives at <a href="https://erosbo17.github.io/play-designer/" target="_blank" rel="noopener"><b>erosbo17.github.io/play-designer</b></a>. It opens in any browser, works offline after the first visit, and your plays stay on that device.</li>
+            <li><b>iPhone / iPad:</b> open the link in Safari → Share button → <b>Add to Home Screen</b>.</li>
+            <li><b>Mac:</b> Safari → File → <b>Add to Dock</b> (or Chrome → ⋮ → Cast, save and share → <b>Install page as app</b>).</li>
+            <li><b>Windows PC:</b> Chrome or Edge → the install icon at the right end of the address bar (or ⋮ → Cast, save and share → Install).</li>
+            <li>When there's a new version you'll see <b>Updated · tap to reload</b>. No need to close the app.</li>
+            <li>Moving plays to another device: Share → <b>Share playbook link</b>, open the link there, and tap Add.</li>
+          </ul>
           <h3>Export</h3>
           <div class="row"><button class="btn" data-act="png">Export playbook page (PNG)</button><button class="btn" data-act="printDlg">Print: page, 2/4/6-up, wristband…</button></div>
           <h3>Field</h3>
@@ -1012,7 +1040,7 @@ function updPageHead(){
   $('#phName').textContent=(p.name||'Untitled play').toUpperCase();
   const m=metaLine(p);
   $('#phMeta').innerHTML=m.length?m.map(([k,v])=>`<i>${esc(k)}</i> ${esc(v)}`).join(' &nbsp;·&nbsp; '):'<i>Tap to add formation · concept · protection</i>';
-  $('#phRight').textContent=p.category+' · Jenkins Elite';
+  $('#phRight').textContent=sheetTitle(p.category);
 }
 let aSig='';
 function renderAssign(force){
@@ -1510,7 +1538,7 @@ function aRow(r,x,y,size,w){const lab=esc(r.label),t=fitTxt(aText(r),size,w-size
 function pageSVG(play,st){
   const W=1100,H=850,m=28,iw=W-2*m;let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
   s+=xt(m,m+30,fitTxt((play.name||'Untitled play').toUpperCase(),30,iw-260),30,{w:700});
-  s+=xt(W-m,m+13,(play.category+' · Jenkins Elite').toUpperCase(),11,{anchor:'end',fill:'#6b7280',w:700,ls:1});
+  s+=xt(W-m,m+13,sheetTitle(play.category).toUpperCase(),11,{anchor:'end',fill:'#6b7280',w:700,ls:1});
   s+=xt(W-m,m+30,new Date(play.updated||Date.now()).toLocaleDateString(),11,{anchor:'end',fill:'#9ca3af'});
   if(metaLine(play).length)s+=xt(m,m+54,metaTspans(play,12.5),12.5,{raw:true});
   s+=`<line x1="${m}" x2="${W-m}" y1="${m+66}" y2="${m+66}" stroke="${INK}" stroke-width="2.2"/>`;
@@ -1552,7 +1580,7 @@ function sheetSVG(plays,layout,st,title,pageI,pageN,start){
   const W=1100,H=850,m=22,[c,r]=GRID[layout]||GRID.g4,top=m+30,gap=10;
   let s=`<rect width="${W}" height="${H}" fill="#fff"/>`;
   s+=xt(m,m+18,(title||'Call sheet').toUpperCase(),20,{w:700});
-  s+=xt(W-m,m+18,`JENKINS ELITE  ·  ${pageN>1?`PAGE ${pageI+1}/${pageN}`:new Date().toLocaleDateString()}`,10.5,{anchor:'end',fill:'#6b7280',w:700,ls:1});
+  s+=xt(W-m,m+18,`${progName()?progName().toUpperCase()+'  ·  ':''}${pageN>1?`PAGE ${pageI+1}/${pageN}`:new Date().toLocaleDateString()}`,10.5,{anchor:'end',fill:'#6b7280',w:700,ls:1});
   s+=`<line x1="${m}" x2="${W-m}" y1="${m+26}" y2="${m+26}" stroke="${INK}" stroke-width="2"/>`;
   const cw=(W-2*m-gap*(c-1))/c,ch=(H-top-m-gap*(r-1)-4)/r;
   plays.forEach((p,i)=>{const cx=m+(i%c)*(cw+gap),cy=top+6+Math.floor(i/c)*(ch+gap);s+=cellSVG(p,st,cx,cy,cw,ch,start+i+1,layout==='g6'||layout==='g8'?'g6':layout)});
@@ -1578,15 +1606,17 @@ async function showPNG(){
   const play=S.play,name=()=>fileSafe(play.name)+(S.ui.pngMode==='sheet'?' (sheet)':'')+'.png';
   const mode=S.ui.pngMode=S.ui.pngMode||'page';
   let blob=null,url='';
-  const notes={page:'Landscape playbook page (11 × 8.5) with the play header, diagram, assignments and coaching points.',sheet:'Portrait Jenkins Elite sheet (8.5 × 11): title, header fields, diagram, Notes box and two note columns.',diagram:'Just the field diagram, cropped to fit the deepest route.'};
-  openModal('Export play image',`<div class="field"><label>Layout</label><div class="seg" id="pngMode"><button data-v="page">Playbook page</button><button data-v="sheet">Jenkins sheet</button><button data-v="diagram">Diagram only</button></div></div><div class="field" id="pngLines" hidden><label>Field lines on the sheet</label><label class="switch"><input type="checkbox" id="pngLinesCb"><span></span></label></div><img src="" alt="Play image" id="pngImg"><p class="muted" id="pngNote"></p><div class="row"><button class="btn" id="pngShare" hidden>Share…</button><button class="btn primary" id="pngDl">Download PNG</button></div>`);
+  const notes={page:'Landscape playbook page (11 × 8.5) with the play header, diagram, assignments and coaching points.',sheet:'Portrait game sheet (8.5 × 11): title (tap the title on the preview or use the box above to rename it), header fields, diagram, Notes box and two note columns.',diagram:'Just the field diagram, cropped to fit the deepest route.'};
+  openModal('Export play image',`<div class="field"><label>Layout</label><div class="seg" id="pngMode"><button data-v="page">Playbook page</button><button data-v="sheet">Game sheet</button><button data-v="diagram">Diagram only</button></div></div><div class="field" id="pngLines" hidden><label>Field lines on the sheet</label><label class="switch"><input type="checkbox" id="pngLinesCb"><span></span></label></div><div class="field" id="pngTitleF" hidden><label>Sheet title</label><input type="text" id="pngTitleIn" autocomplete="off" spellcheck="false" style="max-width:60%"></div><img src="" alt="Play image" id="pngImg"><p class="muted" id="pngNote"></p><div class="row"><button class="btn" id="pngShare" hidden>Share…</button><button class="btn primary" id="pngDl">Download PNG</button></div>`);
   const make=async()=>{const m=S.ui.pngMode;$$('#pngMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('#pngNote').textContent=notes[m]+' On iPhone you can also press and hold the image → Save to Photos.';
-    $('#pngLines').hidden=m!=='sheet';$('#pngLinesCb').checked=!!S.settings.sheetLines;
+    $('#pngLines').hidden=m!=='sheet';$('#pngTitleF').hidden=m!=='sheet';if(document.activeElement!==$('#pngTitleIn'))$('#pngTitleIn').value=catTitle(play.category);$('#pngImg').style.cursor=m==='sheet'?'pointer':'';$('#pngLinesCb').checked=!!S.settings.sheetLines;
     try{blob=await playPNG(play,m==='sheet'?{sheet:true}:m==='diagram'?{diagram:true}:{});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('#pngImg').src=url;
       let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],name(),{type:'image/png'})]}))}catch(_){}$('#pngShare').hidden=!can}
     catch(e){toast('Image export failed: '+e.message)}};
   $$('#pngMode button').forEach(b=>b.onclick=()=>{S.ui.pngMode=b.dataset.v;make()});
   $('#pngLinesCb').onchange=e=>{S.settings.sheetLines=e.target.checked;saveSettings();make()};
+  $('#pngTitleIn').onchange=e=>{setCatTitle(play.category,e.target.value);syncHeader();renderTitles();make()};
+  $('#pngImg').onclick=e=>{if(S.ui.pngMode!=='sheet')return;const r=e.target.getBoundingClientRect();if(e.clientY-r.top<r.height*0.12){const i=$('#pngTitleIn');i.focus();i.select();toast('Type the new title, then tap outside the box')}};
   $('#pngDl').onclick=()=>{if(blob)download(blob,name())};
   $('#pngShare').onclick=()=>{if(blob)navigator.share({files:[new File([blob],name(),{type:'image/png'})],title:play.name}).catch(()=>{})};
   await make();
@@ -1594,9 +1624,9 @@ async function showPNG(){
 function printDialog(){
   const n=filteredBook().length;
   openModal('Print',`<div class="field"><label>Plays</label><div class="seg" id="prScope"><button data-v="current" class="on">This play</button><button data-v="book">Playbook (${n}${S.ui.bookCat!=='All'?' '+S.ui.bookCat:''})</button></div></div>
-  <div class="field"><label>Layout</label><div class="seg" id="prLayout"><button data-v="page" class="on">1 / page</button><button data-v="g2">2-up</button><button data-v="g4">4-up</button><button data-v="g6">6-up</button><button data-v="g8">8-up</button><button data-v="jesheet">Jenkins sheet</button><button data-v="wrist">Wrist</button></div></div>
+  <div class="field"><label>Layout</label><div class="seg" id="prLayout"><button data-v="page" class="on">1 / page</button><button data-v="g2">2-up</button><button data-v="g4">4-up</button><button data-v="g6">6-up</button><button data-v="g8">8-up</button><button data-v="jesheet">Game sheet</button><button data-v="wrist">Wrist</button></div></div>
   ${S.settings.fieldStyle==='green'?'<div class="field"><label>Ink-friendly (white field)</label><label class="switch"><input type="checkbox" id="prBW" checked><span></span></label></div>':''}
-  <p class="muted"><b>1 / page</b>: landscape playbook page with header, diagram, assignments and coaching points. <b>Jenkins sheet</b>: portrait page like the Jenkins Elite Passing Game sheet (title, Personnel / Formation / Protection / Play / Situation, diagram, Notes box, two note columns). <b>2/4/6/8-up</b>: call-sheet grids, each play in a caps title box. <b>Wrist</b>: numbered 1.6″ cells for a QB wristband. Pick “Save as PDF” in the print window for a PDF. Playbook uses the current filter in the Playbook tab.</p>
+  <p class="muted"><b>1 / page</b>: landscape playbook page with header, diagram, assignments and coaching points. <b>Game sheet</b>: portrait page with a big title such as “Passing Game” (rename it in More → Sheet titles), Personnel / Formation / Protection / Play / Situation, diagram, Notes box, two note columns). <b>2/4/6/8-up</b>: call-sheet grids, each play in a caps title box. <b>Wrist</b>: numbered 1.6″ cells for a QB wristband. Pick “Save as PDF” in the print window for a PDF. Playbook uses the current filter in the Playbook tab.</p>
   <div class="row"><button class="btn" data-act="closeModal">Cancel</button><button class="btn primary" id="prGo">Print</button></div>`);
   $$('#prScope button,#prLayout button').forEach(b=>b.onclick=()=>b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)));
   $('#prGo').onclick=()=>{const sc=$('#prScope .on').dataset.v,lay=$('#prLayout .on').dataset.v,bw=$('#prBW')?$('#prBW').checked:true;closeModal();if(buildPrint(sc,lay,bw))setTimeout(()=>window.print(),150)};
@@ -1697,6 +1727,7 @@ const A={
   bmDel:()=>{const bm=bmState(),r=S.play.routes.find(q=>q.id===bm.lastR);if(!r)return;const t=r.tgt&&r.tgt.id;S.play.routes=S.play.routes.filter(q=>q!==r);if(t)doubleFix(S.play,t);bm.lastR=null;commit();renderCtx();render();renderAssign(true)},
   tidy:()=>{tidyRun(S.play,{full:true});commit();render();renderAssign(true);const q=runQA(S.play);toast(`Cleaned up${q.cross.length?` · ${q.cross.length} crossing${q.cross.length>1?'s':''} left (gapped)`:' · no crossings'}`)},
   cbbT:()=>{S.settings.cbb=S.settings.cbb&&S.settings.cbb!=='off'?'off':'screen';saveSettings();syncSettingsUI();renderCtx();render()},
+  share:()=>shareDlg(),renameTitle:()=>renameTitle(),titlesReset:()=>titlesReset(),
   front:d=>{placeFront(S.play,d.name);S.ui.sel=null;S.ui.draft=null;commit();renderCtx();render();renderTree();toast(`${d.name} front — snapped to the O-line`);closeIfMobile()},
   addDLbtn:()=>{const p=addDL(S.play,'3',1);commit();markTool('select');setSel({k:'pl',id:p.id});closeIfMobile();toast('Pick a technique for the new DL')},
   sheetToggle:()=>setSheetOpen(!$('#sheetBox').classList.contains('open')),
@@ -1742,6 +1773,7 @@ function boot(){
   else{S.play=blankPlay();placeFormation(S.play,'O','Shotgun 2x2');S.dirty=false}
   setSheetOpen(!isMobile());
   resetHistory();syncHeader();syncSettingsUI();markTool('select');openPanel(isMobile()?'formations':'formations');renderCtx();renderTree();render();
+  renderTitles();handleShareHash();fileBanner();
 }
 /* ================= phase 2: Chalk-style direct editing =================
    - player rename (any text) + optional note under the player (p.sub)
@@ -1996,11 +2028,11 @@ if(FTB){
 }
 A.darkToggle=()=>{S.settings.darkField=!S.settings.darkField;saveSettings();syncSettingsUI();render();toast(S.settings.darkField?'Dark field on (exports stay white unless you turn on dark exports in More)':'Dark field off')};
 /* ================= end phase 2 ================= */
-/* ================= phase 3: text & notes on the diagram, option branches, Jenkins sheet =================
+/* ================= phase 3: text & notes on the diagram, option branches, game sheet =================
    - Text tool: tap/double-tap/press-and-hold the field and type; multi-line, size, bold, serif/sans, color; text can follow a route end
    - player notes: two lines, any color (red by default)
    - option branches: dashed (or solid) branches off any point of a route, each with its own end, label and style
-   - export: Personnel / Formation / Protection / Play / Situation header, Notes box, "Jenkins sheet" portrait layout */
+   - export: Personnel / Formation / Protection / Play / Situation header, Notes box, "game sheet" portrait layout */
 const SERIF="'Times New Roman',Times,Georgia,serif";
 const TXPAL=['#111111','#dc2626','#2563eb','#16a34a','#f97316','#a855f7','#facc15','#f8fafc'];
 const NOTEPAL=['#dc2626','#111111','#2563eb','#16a34a','#f97316','#a855f7'];
@@ -2091,9 +2123,9 @@ function ftbAct3(a,b,o,tg){
   }
   return'ok';
 }
-/* ---- Jenkins Elite sheet (portrait 8.5 x 11) ---- */
+/* ---- game sheet (portrait 8.5 x 11) ---- */
 const docSVGp=(inner,attrs)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1100" ${attrs||''}>${inner}</svg>`;
-function jeTitle(play){return'Jenkins Elite '+({Pass:'Passing Game',Run:'Run Game',RPO:'RPO Game',Screen:'Screen Game',Defense:'Defense',Special:'Special Teams'}[play.category]||'Playbook')}
+function jeTitle(play){return sheetTitle(play.category)}
 function jeSheetSVG(play,st){
   const W=850,H=1100,m=24,x0=m,x1=W-m,I='#000';
   const st2={...st,fieldStyle:'playbook',cleanField:!S.settings.sheetLines,psize:0.85,full:false,crop:play.category==='Run'};
@@ -2768,8 +2800,90 @@ function ftbText(t){
 }
 
 
+/* ================= phase 6: neutral branding, editable sheet titles, sharing, update notice ================= */
+const TITLES_KEY='pd_titles_v1';
+const DEF_TITLES={Pass:'Passing Game',Run:'Run Game',RPO:'RPO Game',Screen:'Screen Game',Defense:'Defense',Special:'Special Teams',_:'Playbook'};
+const TITLE_CATS=['Pass','Run','RPO','Screen','Defense','Special','_'];
+const OLD_DEF=k=>'Jenkins Elite '+DEF_TITLES[k];
+function getTitles(){let t=lsGet(TITLES_KEY,null);if(!t||typeof t!=='object')t={};const o={program:typeof t.program==='string'?t.program:'',t:{}};
+  TITLE_CATS.forEach(k=>{const v=t.t&&t.t[k];if(typeof v==='string'&&v.trim()&&v.trim()!==OLD_DEF(k)&&v.trim()!==DEF_TITLES[k])o.t[k]=v.trim()});return o}
+function setTitles(o){lsSet(TITLES_KEY,{program:(o.program||'').trim(),t:o.t||{}})}
+function progName(){return getTitles().program.trim()}
+const tKey=cat=>DEF_TITLES[cat]&&cat!=='_'?cat:'_';
+function catTitle(cat){const k=tKey(cat);return getTitles().t[k]||DEF_TITLES[k]}
+function setCatTitle(cat,v){const T=getTitles(),k=tKey(cat);v=(v||'').trim();if(!v||v===DEF_TITLES[k])delete T.t[k];else T.t[k]=v;setTitles(T)}
+function sheetTitle(cat){const p=progName(),t=catTitle(cat);return p?p+' '+t:t}
+function renderTitles(){const el=$('#titleList');if(!el)return;const T=getTitles();const lab={Pass:'Pass',Run:'Run',RPO:'RPO',Screen:'Screen',Defense:'Defense',Special:'Special teams',_:'Other'};
+  const pi=$('#progIn');if(pi&&document.activeElement!==pi)pi.value=T.program;
+  if(el.dataset.built!=='1'){el.innerHTML=TITLE_CATS.map(k=>`<div class="field"><label>${lab[k]} sheet</label><input type="text" data-title="${k}" placeholder="${esc(DEF_TITLES[k])}" autocomplete="off" spellcheck="false" style="max-width:62%"></div>`).join('');el.dataset.built='1'}
+  $$('#titleList input[data-title]').forEach(i=>{if(document.activeElement!==i)i.value=T.t[i.dataset.title]||''});
+  const pv=$('#titlePrev');if(pv)pv.textContent='Run sheet title: '+sheetTitle('Run')}
+document.addEventListener('input',e=>{const t=e.target;if(!t)return;
+  if(t.id==='progIn'){const T=getTitles();T.program=t.value;setTitles(T)}else if(t.dataset&&t.dataset.title){setCatTitle(t.dataset.title,t.value)}else return;
+  const pv=$('#titlePrev');if(pv)pv.textContent='Run sheet title: '+sheetTitle('Run');if(S.play)$('#phRight').textContent=sheetTitle(S.play.category)});
+function titlesReset(){setTitles({program:'',t:{}});const el=$('#titleList');if(el)el.dataset.built='';renderTitles();syncHeader();toast('Titles reset to defaults')}
+function renameTitle(){const cat=S.play.category,k=tKey(cat);
+  openModal('Rename title',`<div class="field" style="display:block"><label>Title on ${esc(cat||'other')} sheets</label><input type="text" id="rtIn" value="${esc(catTitle(cat))}" placeholder="${esc(DEF_TITLES[k])}" autocomplete="off"></div>
+  <div class="field" style="display:block"><label>Program / team name (optional, goes in front)</label><input type="text" id="rpIn" value="${esc(progName())}" placeholder="e.g. Eagles Football" autocomplete="off"></div>
+  <p class="muted">Used on the screen header, game sheets, playbook pages and prints. Change all of them any time in More → Sheet titles.</p>
+  <div class="row"><button class="btn" id="rtReset">Reset to default</button><button class="btn primary" id="rtSave">Save</button></div>`);
+  const i=$('#rtIn');setTimeout(()=>{try{i.focus();i.select()}catch(_){}},50);
+  $('#rtSave').onclick=()=>{setCatTitle(cat,$('#rtIn').value);const T=getTitles();T.program=$('#rpIn').value;setTitles(T);closeModal();syncHeader();renderTitles();toast('Title: '+sheetTitle(cat))};
+  $('#rtReset').onclick=()=>{setCatTitle(cat,'');$('#rtIn').value=DEF_TITLES[k]};
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#rtSave').click()})}
+/* ---------- sharing ---------- */
+const APP_URL='https://erosbo17.github.io/play-designer/';
+function appBase(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname:APP_URL}
+const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
+async function packJSON(o){const u=new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream==='function'){try{const z=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'z'+b64u.enc(z)}catch(_){}}
+  return'j'+b64u.enc(u)}
+async function unpackJSON(s){const k=s[0],u=b64u.dec(s.slice(1));if(k==='j')return JSON.parse(new TextDecoder().decode(u));
+  if(k==='z'){if(typeof DecompressionStream!=='function')throw new Error('old browser');return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())}throw new Error('bad link')}
+const slimPlay=p=>{const q=JSON.parse(JSON.stringify(p));delete q.updated;return q};
+async function playLink(p){return appBase()+'#play='+await packJSON({v:1,p:slimPlay(p)})}
+async function bookLink(b){return appBase()+'#book='+await packJSON({v:1,b:b.map(slimPlay)})}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(_){}
+  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(_){return false}}
+async function shareOrCopy(title,text,url){if(navigator.share){try{await navigator.share({title,text,url});return'shared'}catch(e){if(e&&e.name==='AbortError')return'cancel'}}
+  return(await copyText(url))?'copied':'shown'}
+function shareDlg(){const n=getBook().length;
+  openModal('Share',`<p class="muted" style="margin-top:0">Whoever you send these to can open them on a phone, tablet or computer right away: no account, no install, nothing to download.</p>
+  <div class="shg"><button class="btn primary" id="shApp">Share the app</button><span class="muted">A link to the designer itself.</span></div>
+  <div class="shg"><button class="btn" id="shPlay">Share this play</button><span class="muted">Opens straight into “${esc(S.play.name||'this play')}”. They tap Save to keep their own copy.</span></div>
+  <div class="shg"><button class="btn" id="shBook">Share playbook link</button><span class="muted">All ${n} plays in one link; they choose to add them.</span></div>
+  <div class="shg"><button class="btn" id="shFile">Send playbook file</button><span class="muted">A .json file for email or AirDrop; open the app → Playbook → Import.</span></div>
+  <div class="shg"><img src="${APP_URL}qr.png" alt="QR code for the app" width="120" height="122" style="border-radius:8px;background:#fff" onerror="this.parentNode.hidden=true"><span class="muted">In person: they point their phone camera at this code to open the app.</span></div>
+  <div class="field" style="display:block"><label>Link</label><input type="text" id="shLink" readonly placeholder="Tap a button above"></div><p class="muted" id="shNote"></p>`);
+  const show=(url,r,what)=>{$('#shLink').value=url;$('#shNote').textContent=r==='shared'?'Shared.':r==='copied'?`${what} link copied, paste it in a text or email.`:r==='cancel'?'':'Press and hold the link to copy it.';if(r==='copied')toast('Link copied')};
+  $('#shLink').onclick=e=>{e.target.select()};
+  $('#shApp').onclick=async()=>{const u=APP_URL_SHORT();show(u,await shareOrCopy('Football Play Designer','Design football plays on any phone, tablet or computer:',u),'App')};
+  $('#shPlay').onclick=async()=>{const u=await playLink(S.play);show(u,await shareOrCopy(S.play.name||'Play','Open this play in Football Play Designer:',u),'Play')};
+  $('#shBook').onclick=async()=>{const u=await bookLink(getBook());if(u.length>60000){$('#shNote').textContent='This playbook is too big for one link. Use “Send playbook file” instead.';return}show(u,await shareOrCopy('Playbook','Open my playbook in Football Play Designer:',u),'Playbook')};
+  $('#shFile').onclick=async()=>{const book=getBook(),blob=new Blob([JSON.stringify({app:'play-designer',version:1,exported:new Date().toISOString(),plays:book},null,1)],{type:'application/json'}),nm=`playbook-${new Date().toISOString().slice(0,10)}.json`;
+    let f=null;try{f=new File([blob],nm,{type:'application/json'})}catch(_){}
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Playbook'});$('#shNote').textContent='Sent.';return}catch(e){if(e&&e.name==='AbortError')return}}
+    download(blob,nm);$('#shNote').textContent='Saved '+nm+'. Send it, then on their device: Playbook → Import.'}}
+function APP_URL_SHORT(){return /^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+location.pathname:APP_URL}
+async function handleShareHash(){const h=location.hash||'';const m=h.match(/^#(play|book)=(.+)$/);if(!m)return false;
+  const clear=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
+  let data;try{data=await unpackJSON(decodeURIComponent(m[2]))}catch(e){clear();toast(e.message==='old browser'?'Update your browser to open shared plays':'That share link is incomplete or broken');return false}
+  if(m[1]==='play'&&data&&data.p){if(S.dirty&&S.play&&S.play.players.length&&!confirm('Open the shared play? Your unsaved changes to “'+(S.play.name||'Untitled')+'” will be replaced.')){clear();return false}
+    const p=normPlay({...data.p,id:uid()});S.play=p;S.dirty=true;resetHistory();syncHeader();renderCtx();renderTree();render();persist();clear();toast(`Shared play “${p.name||'Untitled'}” · tap Save to keep it`);return true}
+  if(m[1]==='book'&&data&&Array.isArray(data.b)){clear();const plays=data.b;
+    openModal('Shared playbook',`<p>${plays.length} play${plays.length===1?'':'s'}: ${esc(plays.slice(0,6).map(p=>p.name||'Untitled').join(', '))}${plays.length>6?'…':''}</p><div class="row"><button class="btn" data-act="closeModal">Not now</button><button class="btn primary" id="sbAdd">Add to my playbook</button></div>`);
+    $('#sbAdd').onclick=()=>{const n=importText(JSON.stringify({plays}));closeModal();openPanel('book');toast(`Added ${n} play${n===1?'':'s'}`)};return true}
+  clear();return false}
+window.addEventListener('hashchange',()=>{handleShareHash()});
+/* ---------- "updated" bar (site version) ---------- */
+function PDupdBar(){if($('#updBar'))return;const d=document.createElement('button');d.id='updBar';d.type='button';d.innerHTML='<b>Updated</b> · tap to reload';d.onclick=()=>{if(S.dirty)persist();location.reload()};document.body.appendChild(d)}
+window.PDupdBar=PDupdBar;
+/* backup single-file copies point people at the live link */
+function fileBanner(){if(location.protocol!=='file:')return;setTimeout(()=>toast('Backup copy · the live app is erosbo17.github.io/play-designer (More → Share & open anywhere)'),1200)}
+
 boot();
-window.PD={planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={getTitles,setTitles,catTitle,setCatTitle,sheetTitle,progName,titlesReset,renameTitle,shareDlg,playLink,bookLink,packJSON,unpackJSON,handleShareHash,PDupdBar,jeTitle,TITLES_KEY,planPath,tidyRun,runQA,bmTap,bmEmpty,tapBlock,addCombo,inferType,cbbMap,hlInfo,counterPlay,lineInfo,renderBW,exportSettings,setTool,applyRun,runCtx,blocksOn,tgtEnd,getForms,setForms,applyForm,snapTeam,placeCustom,dLab,powerPlay,izPlay,blockName,olName,syncTgt,playXRange,renderForms,DEF,FRONTS,OFF,placeFront,doubleFix,routeAbs0,FORMS_KEY,jeSheetSVG,greecePlay,createText,branchObj,routeEndAbs,textPos,addEndLabel,allRoutePts,docSVGp,mkRoute,deleteSel,persist,setSel,routeAbs,brAt,renderFloat,smartStroke,saveTpl,applyTplKey,tplMatches,measureSVG,playRegion,exportSettings,deepestY,renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
