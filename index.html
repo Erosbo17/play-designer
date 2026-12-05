@@ -75,9 +75,30 @@ body.fs-playbook #stage,body.fs-white #stage{background:#fff}
 
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block;cursor:default}
 #svg.t-route,#svg.t-text,#svg.t-zone{cursor:crosshair}
-#ctx{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);z-index:5;max-width:820px;margin:0 auto;max-height:46%;overflow:auto}
-#ctx:empty{display:none}
-#ctx .hint{color:var(--muted);font-size:13px;flex:1 1 220px;padding:0 4px}
+/* Docked option bar: never floats over the field. Strip above the field (wide/tablet), side column when the field has spare width, strip below the field on phones. */
+#work{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+#work>#stage{flex:1}
+#ctx{flex:none;order:-1;display:flex;flex-wrap:nowrap;gap:8px;align-items:center;height:60px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--border);z-index:5;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+#ctx::-webkit-scrollbar{display:none}
+#ctx>*{flex:none}
+#ctx.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+#ctx.fade-l{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent)}
+#ctx.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 34px),transparent)}
+#ctx .dsep{width:1px;height:28px;background:var(--border);margin:0 2px}
+#ctx .chips,#ctx .chips.wrap{overflow:visible;width:auto;padding:0;flex:none;align-items:center;flex-wrap:nowrap}
+#ctx .sws{flex-wrap:nowrap}
+#work.dock-side{flex-direction:row}
+#work.dock-side>#ctx{width:288px;height:auto;flex-wrap:wrap;align-content:flex-start;align-items:center;overflow-x:hidden;overflow-y:auto;white-space:normal;border-bottom:0;border-right:1px solid var(--border);padding:10px 12px;gap:8px;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin}
+#work.dock-side>#ctx::-webkit-scrollbar{display:block;width:8px}
+#work.dock-side>#ctx::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+#work.dock-side>#ctx .hint{flex:1 1 100%;white-space:normal}
+#work.dock-side>#ctx .chips,#work.dock-side>#ctx .chips.wrap{flex-wrap:wrap;width:100%}
+#work.dock-side>#ctx .sws{flex-wrap:wrap}
+#work.dock-side>#ctx>*{max-width:100%}
+#work.dock-side>#ctx>.sws,#work.dock-side>#ctx>.chips{flex:1 1 100%}
+#work.dock-side>#ctx .dsep{display:none}
+#work.dock-bottom>#ctx{order:2;border-bottom:0;border-top:1px solid var(--border);height:56px;padding:6px 8px}
+#ctx .hint{color:var(--muted);font-size:13px;flex:none;white-space:nowrap;padding:0 4px}
 #ctx input.lbl{width:72px;text-transform:uppercase;font-weight:800;text-align:center}
 #ctx input.txt{flex:1 1 140px;min-width:100px}
 .sws{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -96,6 +117,8 @@ input[type=color]{width:34px;height:34px;padding:0;border:none;background:none;m
 .seg button.on{background:var(--accent2);color:var(--accentT)}
 .zoomctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
 .zoomctl .btn{box-shadow:var(--shadow);width:44px;height:44px;border-radius:12px}
+.panctl{position:absolute;left:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.panctl .btn{box-shadow:var(--shadow);width:44px;height:44px;border-radius:12px}
 #panel{background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
 .ptabs{display:flex;border-bottom:1px solid var(--border);padding:6px;gap:4px}
 .ptab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13px;min-height:38px;border-radius:9px;cursor:pointer}
@@ -166,8 +189,9 @@ h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
   .brand .bt{display:none}
   .hide-m{display:none!important}
   #catSel{max-width:96px}
-  #ctx{left:6px;right:6px;top:6px;padding:6px;gap:5px}
   .zoomctl{right:8px;bottom:8px}
+  .panctl{left:8px;bottom:8px}
+  #ctx{gap:6px}
 }
 @media (max-width:380px){ #catSel{display:none} }
 @media print{
@@ -226,14 +250,20 @@ h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     </nav>
     <div id="center">
     <div id="pageHead" data-act="sheetOpen" title="Edit formation, concept, protection and assignments"><div class="ph-l"><div class="ph-name" id="phName"></div><div class="ph-meta" id="phMeta"></div></div><div class="ph-r" id="phRight"></div></div>
+    <div id="work">
+    <div id="ctx" role="toolbar" aria-label="Player, route and tool options"></div>
     <div id="stage">
       <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><g id="content"></g></svg>
-      <div id="ctx"></div>
+      <div class="panctl">
+        <button class="btn icon" data-act="panUp" aria-label="Scroll upfield" title="Scroll upfield (see deeper)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        <button class="btn icon" data-act="panDown" aria-label="Scroll downfield" title="Scroll back toward the backfield"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+      </div>
       <div class="zoomctl">
         <button class="btn icon" data-act="zoomIn" aria-label="Zoom in" title="Zoom in">＋</button>
         <button class="btn icon" data-act="zoomOut" aria-label="Zoom out" title="Zoom out">－</button>
         <button class="btn icon" data-act="zoomFit" aria-label="Fit" title="Fit field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
+    </div>
     </div>
     <div id="sheetBox">
       <div class="sb-head"><button class="btn" data-act="sheetToggle" id="sbToggle">Assignments ▾</button><span class="muted" id="sbSum">Auto-filled from your routes. Type to change any line.</span></div>
@@ -325,7 +355,8 @@ h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
           <ul class="muted" style="padding-left:18px;margin:0">
             <li>Route tool: tap a player, then <b>drag</b> your finger to draw a smooth curve, or <b>tap</b> to add a corner. Double-tap or press <b>Done</b> to finish.</li><li>Use the big <b>Straight / Curved</b> switch for the whole route. Tap a single route point to flip it between a sharp cut ■ and a rounded break ●.</li>
             <li>Tap a drawn route to change its style, curve it, or drag its points.</li>
-            <li>Pinch or use ＋/－ to zoom; drag empty field to pan.</li>
+            <li>Pinch or use ＋/－ to zoom; drag empty field to pan. The route options now live in the bar above the field (beside it on wide screens, below it on iPhone) so they never cover the field.</li>
+            <li>Going deep: the field grows on its own when a route reaches the top. While drawing, hold your finger or pointer near the top edge to scroll upfield, or tap the ▲ ▼ buttons.</li>
             <li>Keys: V select · R route · T text · Z zone · Del delete · Ctrl+Z / Ctrl+Shift+Z · Ctrl+S save · Enter finish route · Esc cancel.</li>
             <li>On iPhone: Share → Add to Home Screen for a full-screen app.</li>
             <li>Plays are stored on this device. Use Export playbook to back up or move them to another device.</li>
@@ -815,7 +846,7 @@ function standaloneSVG(play,R,st,extra,attrs){return`<svg xmlns="http://www.w3.o
 
 /* ---------- view ---------- */
 const svg=$('#svg'),content=$('#content'),stage=$('#stage'),ctxEl=$('#ctx');
-function baseRegion(){const st=S.settings;if(st.full)return{x0:-2,x1:YW+2,y0:st.ballOn-111,y1:st.ballOn+11};return{x0:-1.5,x1:YW+1.5,y0:-st.down,y1:st.back}}
+function baseRegion(){const st=S.settings;if(st.full)return{x0:-2,x1:YW+2,y0:st.ballOn-111,y1:st.ballOn+11};return{x0:-1.5,x1:YW+1.5,y0:Math.min(-st.down,S.deepY==null?1e9:S.deepY),y1:st.back}}
 function baseView(){
   const Wp=stage.clientWidth||800,Hp=stage.clientHeight||500;let R=baseRegion();
   if(!S.settings.full&&Wp<700&&Wp/Hp<1.05){const bx=S.play.ball;let x0=bx-20,x1=bx+20;if(x0<-1.5){x1-=x0+1.5;x0=-1.5}if(x1>YW+1.5){x0-=x1-YW-1.5;x1=YW+1.5}R={...R,x0,x1}}
@@ -824,7 +855,46 @@ function baseView(){
 }
 function computeVB(){const b=baseView(),z=S.view.z,w=b.w/z,h=b.h/z;return{x:b.cx+S.view.px-w/2,y:b.cy+S.view.py-h/2,w,h,Wp:b.Wp}}
 let raf=0;const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+/* depth: when a route (or player) reaches near the top of the field, the editor view grows upfield in 5-yard steps so deep routes always fit */
+function computeDeep(){
+  const pl=S.play;if(!pl)return 1e9;let m=1e9;
+  (pl.routes||[]).forEach(r=>{const a=routeAbs(pl,r);if(a)a.forEach(q=>{if(q[1]<m)m=q[1]})});
+  (pl.players||[]).forEach(q=>{if(q.y<m)m=q.y});
+  const d=S.ui.draft;if(d){const A=draftAnchor(pl,d);if(A)d.pts.forEach(q=>{if(A[1]+q[1]<m)m=A[1]+q[1]})}
+  return m<-S.settings.down+1.5?Math.max(-110,Math.floor((m-3)/5)*5):1e9;
+}
+/* dock placement: side column when the field has spare width, strip above when it has spare height, strip below on phones */
+function layoutDock(){
+  const w=$('#work');if(!w)return;
+  const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  let m='top';
+  if(isMobile())m='bottom';
+  else{const st=S.settings,rw=YW+3,rh=st.full?122:st.down+st.back,side=Math.min(Math.max(W-100,0),288);m=Math.min((W-side)/rw,H/rh)>=Math.min(W/rw,(H-60)/rh)*0.999?'side':'top'}
+  const c=m==='side'?'dock-side':m==='bottom'?'dock-bottom':'dock-top';
+  if(!w.classList.contains(c)){w.classList.remove('dock-side','dock-bottom','dock-top');w.classList.add(c);ctxFade()}
+}
+function ctxFade(){
+  const e=ctxEl,side=$('#work').classList.contains('dock-side'),max=e.scrollWidth-e.clientWidth;
+  e.classList.toggle('fade-r',!side&&max>4&&e.scrollLeft<max-4);e.classList.toggle('fade-l',!side&&e.scrollLeft>4);
+}
+ctxEl.addEventListener('scroll',ctxFade,{passive:true});
+ctxEl.addEventListener('wheel',e=>{if(!$('#work').classList.contains('dock-side')&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&ctxEl.scrollWidth>ctxEl.clientWidth){ctxEl.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+window.addEventListener('resize',()=>{layoutDock();ctxFade()});
+/* edge auto-scroll: while dragging a route point, a player, or a Pencil stroke near the top/bottom edge, the field scrolls so you can keep going deeper */
+const EDGE={x:0,y:0,cb:null,raf:0};
+function edgeTrack(x,y,cb){EDGE.x=x;EDGE.y=y;EDGE.cb=cb;if(!EDGE.raf)EDGE.raf=requestAnimationFrame(edgeTick)}
+function edgeStop(){EDGE.cb=null;EDGE.t=0;if(EDGE.raf){cancelAnimationFrame(EDGE.raf);EDGE.raf=0}}
+function edgeTick(t){
+  const dt=Math.min(50,EDGE.t?t-EDGE.t:16);EDGE.t=t;EDGE.raf=0;if(!EDGE.cb)return;
+  const r=svg.getBoundingClientRect(),zn=Math.max(30,Math.min(70,r.height*0.12));let v=0;
+  if(EDGE.y<r.top+zn)v=-Math.min(1.5,1-(EDGE.y-r.top)/zn);else if(EDGE.y>r.bottom-zn)v=Math.min(1.5,1-(r.bottom-EDGE.y)/zn);
+  if(v<0&&S.vb.y<=-80)v=0;if(v>0&&S.vb.y+S.vb.h>=30)v=0;   /* stay on the field */
+  if(v){S.view.py+=v*10*dt/1000;render();EDGE.cb(EDGE.x,EDGE.y)}
+  EDGE.raf=requestAnimationFrame(edgeTick);
+}
 function render(){
+  if(!drag&&!pinch)S.deepY=computeDeep();
+  layoutDock();
   const vb=S.vb=computeVB();
   svg.setAttribute('viewBox',`${f(vb.x)} ${f(vb.y)} ${f(vb.w)} ${f(vb.h)}`);
   const ypp=vb.w/(vb.Wp||800);
@@ -975,7 +1045,11 @@ svg.addEventListener('pointermove',e=>{
   if(pinch){movePinch();return}
   if(!drag)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
-  drag.moved=true;const w=toW(e),dx=w[0]-drag.w0[0],dy=w[1]-drag.w0[1],pl=S.play;
+  drag.moved=true;dragMove(e);
+  if(/^(pl|tx|zn|zh|vtx|draftStart|draftPt|newzone)$/.test(drag.type))edgeTrack(e.clientX,e.clientY,(x,y)=>{if(drag&&drag.moved)dragMove({clientX:x,clientY:y})});else edgeStop();
+});
+function dragMove(e){
+  const w=toW(e),dx=w[0]-drag.w0[0],dy=w[1]-drag.w0[1],pl=S.play;
   switch(drag.type){
     case'pl':{const p=findP(drag.id);if(p){if(p.tech&&!p.tech.free)p.tech.free=true;p.x=f(clampX(sn(drag.orig[0]+dx)));p.y=f(clamp(sn(drag.orig[1]+dy),-115,115))}break}
     case'tx':{const t=pl.texts.find(q=>q.id===drag.id);if(t){t.x=f(sn(drag.orig[0]+dx));t.y=f(sn(drag.orig[1]+dy))}break}
@@ -987,9 +1061,9 @@ svg.addEventListener('pointermove',e=>{
     case'newzone':S.ui.zprev={x:sn(drag.w0[0]),y:sn(drag.w0[1]),rx:Math.max(1,Math.abs(dx)),ry:Math.max(1,Math.abs(dy))};break;
   }
   schedule();
-});
+}
 function endPtr(e,cancel){
-  ptrs.delete(e.pointerId);
+  edgeStop();ptrs.delete(e.pointerId);
   if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
   if(!drag)return;const d=drag;drag=null;
   if(cancel){S.ui.zprev=null;if(S.ui.draft){S.ui.draft.cursor=null;S.ui.draft.live=null}render();return}
@@ -1049,7 +1123,7 @@ function renderCtx(){
   const ui=S.ui,o=selObj();let h='';
   if(ui.draft){
     const pl=ui.draft.pid&&findP(ui.draft.pid),n=ui.draft.pts.length;
-    h=`<span class="hint"><b>${pl?esc(pl.label)+' route':'Free arrow'}</b> · ${n?'drag to keep drawing · tap adds a corner · double-tap or Done to finish':'drag your finger to draw a curve, or tap for a corner'}</span>${curvedBtn(ui.draft.curved)}${styleSeg(ui.draft.style)}<button class="btn" data-act="undoPt" ${n?'':'disabled'}>↶ Point</button><button class="btn" data-act="cancelDraft">Cancel</button><button class="btn primary" data-act="finish" ${n?'':'disabled'}>Done</button>`;
+    h=`<button class="btn primary" data-act="finish" ${n?'':'disabled'}>Done</button><button class="btn" data-act="cancelDraft">Cancel</button><button class="btn" data-act="undoPt" ${n?'':'disabled'}>↶ Point</button>${curvedBtn(ui.draft.curved)}${styleSeg(ui.draft.style)}<span class="hint"><b>${pl?esc(pl.label)+' route':'Free arrow'}</b> · ${n?'drag or tap to keep going · Done to finish':'drag to draw a curve · tap for a corner'} · near the top edge scrolls upfield</span>`;
   }else if(o&&ui.sel.k==='pl'){
     h=`<input type="text" class="lbl" maxlength="4" value="${esc(o.label)}" data-bind="plabel" aria-label="Label" autocomplete="off" spellcheck="false">${swatches(o.color)}<select data-bind="pshape" aria-label="Shape">${(o.team==='D'?[['tri','Auto (Settings)'],['letter','A Letter'],['otri','▽ Triangle'],['v','V'],['x','✕ X'],['circle','○ Circle']]:[['circle','○ Circle'],['square','□ Square'],['tri','△ Triangle'],['x','✕ X'],['letter','A Letter']]).map(([k,n])=>`<option value="${k}" ${o.shape===k?'selected':''}>${n}</option>`).join('')}</select><button class="btn" data-act="drawFrom">${ICON.pen}Draw</button><button class="btn icon danger" data-act="del" title="Delete">${ICON.trash}</button>`;
     if(o.team==='D'){const T=o.tech;h+=`<div class="chips techchips"><span class="hint sub" style="flex:none;align-self:center">Technique${T&&T.free?' (moved — tap to re-snap)':''}:</span>${TECHS.map(t=>`<button class="chip ${T&&T.t===t&&!T.free?'on':''}" data-act="tech" data-t="${t}">${TECH_NAME(t)}</button>`).join('')}<button class="chip" data-act="techSide" ${T?'':'disabled'}>⇄ ${T?(T.s>0?'Right':'Left'):'Side'}</button><button class="chip" data-act="techClear" ${T?'':'disabled'}>✕ None</button></div>`}
@@ -1057,9 +1131,9 @@ function renderCtx(){
       const opts=isC?[['L','◐ Left'],['H','│ Head-up'],['R','◑ Right']]:[[inS,'Inside'],['H','Head-up'],[outS,'Outside']];
       h+=`<div class="chips shadechips"><span class="hint sub" style="flex:none;align-self:center"><b>Shade ${esc(o.label)}</b>:</span>${opts.map(([k,n])=>`<button class="chip ${m[k]?'on':''}" data-act="mark" data-k="${k}">${n}</button>`).join('')}<button class="chip" data-act="mark" data-k="both" title="Both shoulders (e.g. 2i + shade)">Both</button><button class="chip" data-act="mark" data-k="clear">✕ Clear</button></div>`}
     {const role=olRole(o);if(role)h+=`<div class="chips"><span class="hint sub" style="flex:none;align-self:center">Add DL on ${esc(o.label)}:</span>${role.opts.map(([t,s2,n])=>`<button class="chip" data-act="addShade" data-t="${t}" data-s="${s2}">${n} <b>${TECH_NAME(t)}</b></button>`).join('')}</div>`}
-    if(o.team==='O'&&!OL.has(o.label))h+=`<div class="chips">${Object.keys(ROUTES).map(k=>`<button class="chip" data-act="route" data-name="${k}">${ROUTES[k].n}</button>`).join('')}<button class="chip" data-act="routeFlip">⇄ Flip</button><button class="chip" data-act="clearPR">✕ Clear</button></div>`;
+    if(o.team==='O'&&!OL.has(o.label))h=`<div class="chips"><span class="hint sub" style="flex:none;align-self:center"><b>${esc(o.label)} route</b>:</span>${Object.keys(ROUTES).map(k=>`<button class="chip" data-act="route" data-name="${k}">${ROUTES[k].n}</button>`).join('')}<button class="chip" data-act="routeFlip">⇄ Flip</button><button class="chip" data-act="clearPR">✕ Clear</button></div><span class="dsep"></span>`+h;
   }else if(o&&ui.sel.k==='route'){
-    h=`${curvedBtn(o.curved)}${styleSeg(o.style)}<span class="hint sub">Tap a point: ■ sharp ⇄ ● rounded</span>${swatches(o.color,true)}<button class="btn" data-act="chain" ${o.pid?'':'disabled'} title="Add a route that continues from the end of this one (e.g. motion, then route)">+ Continue</button><button class="btn" data-act="popPt" ${o.pts.length>1?'':'disabled'}>↶ Point</button><button class="btn icon danger" data-act="del" title="Delete">${ICON.trash}</button>`;
+    h=`${curvedBtn(o.curved)}${styleSeg(o.style)}<span class="hint sub">Drag a point to reshape · tap it: ■ sharp ⇄ ● rounded</span>${swatches(o.color,true)}<button class="btn" data-act="chain" ${o.pid?'':'disabled'} title="Add a route that continues from the end of this one (e.g. motion, then route)">+ Continue</button><button class="btn" data-act="popPt" ${o.pts.length>1?'':'disabled'}>↶ Point</button><button class="btn icon danger" data-act="del" title="Delete">${ICON.trash}</button>`;
   }else if(o&&ui.sel.k==='tx'){
     h=`<input type="text" class="txt" value="${esc(o.text)}" data-bind="ttext" aria-label="Text" autocomplete="off"><div class="seg"><button data-act="tsize" data-d="-0.3">A−</button><button data-act="tsize" data-d="0.3">A+</button></div>${swatches(o.color)}<button class="btn icon danger" data-act="del" title="Delete">${ICON.trash}</button>`;
   }else if(o&&ui.sel.k==='zn'){
@@ -1067,7 +1141,9 @@ function renderCtx(){
   }else if(ui.tool==='route')h=`<span class="hint"><b>Route tool</b> · tap a player, then drag to draw a curve or tap for corners. Tap empty field for a free arrow.</span>${curvedBtn(ui.curved)}${styleSeg(ui.style)}`;
   else if(ui.tool==='text')h=`<span class="hint"><b>Text tool</b> · tap the field to drop a label.</span>`;
   else if(ui.tool==='zone')h=`<span class="hint"><b>Zone tool</b> · drag on the field to size a coverage zone (or tap for a default one).</span>`;
-  ctxEl.innerHTML=h;
+  else if(ui.tool==='draw')h=`<span class="hint"><b>Draw tool</b> · draw freehand with the Pencil or mouse; lines clean up when you lift.</span>`;
+  else h=`<span class="hint">Tap a player, route, label or zone to edit it · pick <b>Route</b> to draw · drag empty field to pan</span>`;
+  {const sig=(ui.draft?'d'+(ui.draft.pid||''):'')+'|'+(ui.sel?ui.sel.k+ui.sel.id:'')+'|'+ui.tool,keep=sig===ctxEl._sig?ctxEl.scrollLeft:0;ctxEl._sig=sig;ctxEl.innerHTML=h;ctxEl.scrollLeft=keep;ctxFade()}
 }
 ctxEl.addEventListener('input',e=>{
   const b=e.target.dataset.bind,o=selObj();if(!b)return;
@@ -1381,6 +1457,8 @@ const A={
   zoomIn:()=>{const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,S.view.z*1.3)},
   zoomOut:()=>{const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,S.view.z/1.3)},
   zoomFit:()=>{S.view={z:1,px:0,py:0};render()},
+  panUp:()=>{S.view.py-=Math.max(5,S.vb.h*0.3);render()},
+  panDown:()=>{S.view.py+=Math.max(5,S.vb.h*0.3);render()},
   png:showPNG,printDlg:printDialog,
   exportJSON,importJSON:()=>$('#fileIn').click(),
   set:d=>{const v=d.val;S.settings[d.key]=isNaN(+v)?v:+v;saveSettings();syncSettingsUI();render();renderTree()},
@@ -1443,7 +1521,7 @@ function boot(){
   resetHistory();syncHeader();syncSettingsUI();markTool('select');openPanel(isMobile()?'formations':'formations');renderCtx();renderTree();render();
 }
 boot();
-window.PD={S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
+window.PD={renderCtx,layoutDock,computeDeep,S,A,lineSlots,techSpot,anchorDL,placeFront,FRONTS,TECHS,flipPlay,assignments,routeName,pageSVG,sheetSVG,sheetPNG,docSVG,exportSettings,normPlay,shapeLine,rdp,ptMode,render,playPNG,getBook,setBook,applyConcept,placeFormation,setRoute,applyBlocks,commit,samplePlays,buildPrint,importText,LS,syncHeader,renderBook};
 })();
 </script>
 </body>
