@@ -2,7 +2,7 @@
 // Pages: network-first (fresh every time you're online, cached copy if offline or the network is slow).
 // Other files: served from cache and refreshed in the background.
 const VERSION = 'v14-2026-12-30-toolstrip';
-const PREFIX = 'pd-root-';
+const PREFIX = 'play-designer-';
 const CACHE = PREFIX + VERSION;
 const BASE = new URL('./', self.location).pathname;
 // only answer for files that sit directly in this folder (the root app must not grab /play-designer/ and vice versa)
